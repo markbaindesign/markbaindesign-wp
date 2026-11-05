@@ -61,6 +61,12 @@ not linked below.
   import and verification steps. It documented a Grunt build and an import
   script, none of which exist in the repo (BD-174).
 
+- `bd-custom/scripts/acf-sync.php`, which imports every JSON-sourced ACF field
+  group into the database unconditionally. ACF's Local JSON does not reliably
+  beat the database copy on a cold request, and its own modified-timestamp
+  check lives inside the JSON file and is not bumped by a hand edit. Ported
+  from the NORE project, as the dev-root `CLAUDE.md` asks (BD-174).
+
 ### Fixed
 
 - A project's "Related projects" chooser offered the project being edited as one
@@ -113,6 +119,17 @@ not linked below.
   theme's styling for it sat inside a layer, and a layered rule loses to the
   plugin's unlayered stylesheet whatever its specificity. An output with no
   message in it is hidden (BD-184).
+
+### Removed
+
+- The Testimonial tab on the case study field group, with its Quote, Author
+  and Author role fields. The quote section of a case study renders the
+  related testimonial post, not these; nothing read them (BD-183).
+- The Stack repeater on the case study field group. The stack pills come from
+  the `project-category-tech-stack` taxonomy via `bain_project_terms_pills()`,
+  not this field (BD-185).
+- The dead code behind both in `bd324_get_project_meta()`. Existing postmeta
+  is left in the database untouched.
 
 ---
 

@@ -273,84 +273,6 @@
             "collapsed": ""
         },
         {
-            "key": "field_bain_proj_quote_tab",
-            "label": "Testimonial",
-            "name": "",
-            "aria-label": "",
-            "type": "tab",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": false,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "placement": "top",
-            "endpoint": 0,
-            "selected": 0
-        },
-        {
-            "key": "field_bain_proj_testimonial_quote",
-            "label": "Quote",
-            "name": "testimonial_quote",
-            "aria-label": "",
-            "type": "textarea",
-            "instructions": "No quote marks — they're added in the template.",
-            "required": false,
-            "conditional_logic": false,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "rows": 4,
-            "default_value": "",
-            "new_lines": "",
-            "maxlength": "",
-            "placeholder": ""
-        },
-        {
-            "key": "field_bain_proj_testimonial_author",
-            "label": "Author",
-            "name": "testimonial_author",
-            "aria-label": "",
-            "type": "text",
-            "instructions": "",
-            "required": false,
-            "conditional_logic": false,
-            "wrapper": {
-                "width": "50",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "maxlength": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": ""
-        },
-        {
-            "key": "field_bain_proj_testimonial_role",
-            "label": "Author role",
-            "name": "testimonial_role",
-            "aria-label": "",
-            "type": "text",
-            "instructions": "",
-            "required": false,
-            "conditional_logic": false,
-            "wrapper": {
-                "width": "50",
-                "class": "",
-                "id": ""
-            },
-            "placeholder": "Executive Director · Acme Co.",
-            "default_value": "",
-            "maxlength": "",
-            "prepend": "",
-            "append": ""
-        },
-        {
             "key": "field_bain_proj_media_tab",
             "label": "Media",
             "name": "",
@@ -413,36 +335,6 @@
             "placement": "top",
             "endpoint": 0,
             "selected": 0
-        },
-        {
-            "key": "field_bain_proj_stack",
-            "label": "Stack",
-            "name": "stack",
-            "aria-label": "",
-            "type": "repeater",
-            "instructions": "Tech the project runs on. Each entry renders as a hairline pill.",
-            "required": false,
-            "conditional_logic": false,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "min": 0,
-            "layout": "table",
-            "button_label": "Add tech",
-            "sub_fields": [
-                {
-                    "key": "field_bain_proj_tech",
-                    "label": "Tech",
-                    "name": "tech",
-                    "type": "text",
-                    "placeholder": "WordPress, ACF, …"
-                }
-            ],
-            "max": 0,
-            "rows_per_page": 20,
-            "collapsed": ""
         },
         {
             "key": "field_bain_proj_related",

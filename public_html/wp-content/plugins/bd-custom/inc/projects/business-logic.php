@@ -133,26 +133,13 @@ function bd324_get_project_case_study( $post_id ) {
 	// Showcase gallery (up to 3 image IDs)
 	$showcase_gallery = get_field( 'showcase_gallery', $post_id ) ?: [];
 
-	// Inline testimonial
-	$testimonial = [];
-	$quote = get_field( 'testimonial_quote', $post_id );
-	if ( $quote ) {
-		$testimonial = [
-			'quote'  => $quote,
-			'author' => esc_html( get_field( 'testimonial_author', $post_id ) ?? '' ),
-			'role'   => esc_html( get_field( 'testimonial_role', $post_id ) ?? '' ),
-		];
-	}
-
-	// Stack repeater → flat array
-	$stack = [];
-	if ( function_exists( 'have_rows' ) && have_rows( 'stack', $post_id ) ) {
-		while ( have_rows( 'stack', $post_id ) ) {
-			the_row();
-			$t = get_sub_field( 'tech' );
-			if ( $t ) { $stack[] = esc_html( $t ); }
-		}
-	}
+	/**
+	 * The inline testimonial fields and the Stack repeater were removed from
+	 * the field group (BD-183, BD-185). Nothing read either key: the quote
+	 * section of single-bd324_projects.php renders the related testimonial
+	 * post, and the stack pills come from the project-category-tech-stack
+	 * taxonomy via bain_project_terms_pills().
+	 */
 
 	// Related projects (manual picks, falls back to shared taxonomy)
 	$related = bd324_get_project_related( $post_id );
@@ -163,9 +150,7 @@ function bd324_get_project_case_study( $post_id ) {
 		'approach_gallery' => $approach_gallery,
 		'outcome'          => $outcome,
 		'wins'             => $wins,
-		'testimonial'      => $testimonial,
 		'showcase_gallery' => $showcase_gallery,
-		'stack'            => $stack,
 		'related'          => $related,
 	];
 }

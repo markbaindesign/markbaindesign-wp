@@ -199,11 +199,18 @@ G="git --git-dir=.git-deploy --work-tree=/home/87217-68015.cloudwaysapps.com/ymk
 
 5. **Import ACF field groups.** ACF Pro does not reliably let `acf-json` beat
    the database copy on a cold request (see the dev-root `CLAUDE.md`), so any
-   new or changed field group needs an explicit import — wp-admin under Custom
-   Fields > Field Groups > Sync available, or a scripted
-   `acf_import_internal_post_type()`. Skipping this is not theoretical:
-   `group_portfolio_order` shipped in 3.1.0 and sat unimported until the 3.2.0
-   deploy.
+   new or changed field group needs an explicit import. Skipping this is not
+   theoretical: `group_portfolio_order` shipped in 3.1.0 and sat unimported
+   until the 3.2.0 deploy.
+
+   ```bash
+   wp eval-file wp-content/plugins/bd-custom/scripts/acf-sync.php
+   ```
+
+   It imports every JSON-sourced group unconditionally, rather than trusting
+   ACF's own modified-timestamp check, which lives inside the JSON file and is
+   not bumped by a hand edit. Locally the same script runs as
+   `ddev wp eval-file public_html/wp-content/plugins/bd-custom/scripts/acf-sync.php`.
 
 6. **Verify:**
 
