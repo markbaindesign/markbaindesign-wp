@@ -1641,7 +1641,7 @@
   .services-sidebar {
     position: sticky;
     /* Clear the sticky site header, or the sidebar scrolls under it. */
-    top: calc(var(--header-h) + var(--space-6));
+    top: calc(var(--header-h) + var(--admin-bar-h) + var(--space-6));
     border-right: 1px solid var(--rule-soft);
     padding-right: var(--space-5);
   }
@@ -2401,7 +2401,7 @@
     &:last-child { margin-bottom: 96px; }
   }
   /* Offset by the sticky site header's height, or the rail passes under it. */
-  .bain-project__rail { position: sticky; top: calc(var(--header-h) + 32px); align-self: start; }
+  .bain-project__rail { position: sticky; top: calc(var(--header-h) + var(--admin-bar-h) + 32px); align-self: start; }
   .bain-project__rail-num { font-family: var(--font-mono); font-size: 13px; color: var(--pencil); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
   .bain-project__rail-label { font-size: 32px; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
 
@@ -2561,11 +2561,14 @@
 
 /* Contact Form 7 response message — unlayered, because the plugin's own
    stylesheet is unlayered and any layered rule loses to it whatever its
-   specificity. The theme's styling keyed off .wpcf7-mail-sent-ok and friends,
-   class names CF7 4.x emitted and 6.x does not, so the plugin's default
-   borders showed instead: a yellow box on a validation error, and a blue one
-   with nothing in it at all. */
-.wpcf7 form .wpcf7-response-output {
+   specificity. The theme's own styling was layered and so never reached the
+   message at all, leaving the plugin's default borders: a yellow box on a
+   validation error locally, and the empty blue one in the QA shot.
+   The body prefix is there to outrank the plugin's own equally specific
+   selectors without depending on which stylesheet loads last. Local runs
+   CF7 3.8.1 and production 6.2.4.1, which put the state on the form rather
+   than the output, so both sets of class names are covered. */
+body .wpcf7 form .wpcf7-response-output {
   margin: 0;
   padding: var(--space-3) var(--space-4);
   font-family: var(--font-mono);
@@ -2574,14 +2577,19 @@
   border: 2px solid var(--pencil);
 }
 /* An output with no message is not a message. */
-.wpcf7 form .wpcf7-response-output:empty { display: none; }
-.wpcf7 form.sent .wpcf7-response-output { border-color: var(--phosphor); }
-.wpcf7 form.invalid .wpcf7-response-output,
-.wpcf7 form.unaccepted .wpcf7-response-output,
-.wpcf7 form.payment-required .wpcf7-response-output { border-color: var(--pencil); }
-.wpcf7 form.failed .wpcf7-response-output,
-.wpcf7 form.aborted .wpcf7-response-output,
-.wpcf7 form.spam .wpcf7-response-output { border-color: var(--clay); }
+body .wpcf7 form .wpcf7-response-output:empty { display: none; }
+body .wpcf7 form.sent .wpcf7-response-output { border-color: var(--phosphor); }
+body .wpcf7 form.invalid .wpcf7-response-output,
+body .wpcf7 form.unaccepted .wpcf7-response-output,
+body .wpcf7 form.payment-required .wpcf7-response-output { border-color: var(--pencil); }
+body .wpcf7 form.failed .wpcf7-response-output,
+body .wpcf7 form.aborted .wpcf7-response-output,
+body .wpcf7 form.spam .wpcf7-response-output { border-color: var(--clay); }
+/* CF7 3.8.1, which is what local still runs, puts the state on the output. */
+body .wpcf7 form .wpcf7-mail-sent-ok { border-color: var(--phosphor); }
+body .wpcf7 form .wpcf7-validation-errors { border-color: var(--pencil); }
+body .wpcf7 form .wpcf7-mail-sent-ng,
+body .wpcf7 form .wpcf7-spam-blocked { border-color: var(--clay); }
 
 /* Related card — unlayered to beat base.css a { color: var(--link) } */
 .bain-project__related-card { color: var(--ink); }

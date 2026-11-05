@@ -110,4 +110,14 @@
      top and bottom, a 39px row and its 1px bottom border. Anything else that
      sticks has to clear it, or it scrolls underneath. */
   --header-h: 68px;
+  /* Zero for a visitor; the .admin-bar rule below raises it when the
+     WordPress admin bar pushes the header down. */
+  --admin-bar-h: 0px;
 }
+
+/* Logged in, .site-header sticks below the admin bar, so anything clearing
+   the header has to clear the bar too. Declared here, outside every layer,
+   because the :root value above is unlayered and would otherwise win. The two
+   sticky components that read it are only sticky above 900px, where the bar
+   is always 32px. */
+.admin-bar { --admin-bar-h: 32px; }

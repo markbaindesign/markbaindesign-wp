@@ -31,12 +31,30 @@ not linked below.
   on a case study, and the "Org" row plus the `at <org>` phrase on a
   testimonial (BD-187).
 
+- `--header-h` and `--admin-bar-h` in `tokens.css`, the sticky site header's
+  height and the WordPress admin bar's. Anything else that sticks has to clear
+  them (BD-195).
+
+- The empty search result now carries a `[0 results]` bracket, the search form
+  prefilled with the term, and links to case studies, services, clients and
+  nice words, so the page is a route rather than a dead end (BD-180).
+
 ### Changed
 
 - `at <org>` in a testimonial's hero points at the client profile instead of
   the related case study. The case study is still reached from the Project
   row, the button under the quote, and the "project this is about" card
   (BD-187).
+
+- The site header collapses to the `[menu]` toggle at 1000px rather than
+  640px. It only fits on one line from 1000px up, and the clients index now
+  switches to its stacked row at the same width rather than 760px, so the page
+  changes shape at one point instead of two (BD-198).
+
+- The empty search result is left-aligned in the content column. It centred
+  itself while `base.css` left-aligns every heading outside any layer, so the
+  heading hung on the left of a full-width box and the sentence sat in the
+  middle of the page (BD-180).
 
 ### Fixed
 
@@ -60,6 +78,36 @@ not linked below.
   `a { color: var(--link) }` (BD-188).
 - Client profiles printed the industry twice, once as the hero's eyebrow and
   again as the only row of the meta list (BD-188).
+- The site header's nav ran past the page edge between 641px and 720px, so
+  every template scrolled sideways there, and it wrapped to two and three
+  lines from 760px to 980px (BD-198).
+- The contact hero's title was held at a flat 96px and measured 705px, running
+  past the page edge from 760px down to the 640px breakpoint that already
+  shrank it (BD-198).
+- Beside its thumbnail, a case-study card's text column could not go narrower
+  than its longest title, because a flex item's minimum size is its content's,
+  so the archive scrolled sideways below about 440px (BD-198).
+- The home page's card grid used a bare 300px track minimum, wider than the
+  column on a 320px screen (BD-198).
+- A URL quoted in a testimonial measured 578px at 28px mono inside a 327px
+  column, taking the single testimonial page sideways on a phone (BD-198).
+- The footer's five links and their separators measured 293px and were held on
+  one line (BD-198).
+- A long unbroken client name ran 39px past the page edge on a 320px screen
+  (BD-188).
+- The last card in a case study's Related row held its `cat case-studies.md`
+  link under the heading rather than on the card's bottom edge, where every
+  sibling card puts "view project". The wrapper div around the two is
+  dissolved with `display: contents` (BD-182).
+- `.services-sidebar` and `.bain-project__rail` stuck at 32px while
+  `.site-header` sticks at 0 and stands 68px tall, so both scrolled underneath
+  it. Both now clear the header, and the admin bar as well when it is there
+  (BD-195).
+- The contact form's response message took the plugin's default borders — a
+  yellow box on a validation error, and an empty blue one — because the
+  theme's styling for it sat inside a layer, and a layered rule loses to the
+  plugin's unlayered stylesheet whatever its specificity. An output with no
+  message in it is hidden (BD-184).
 
 ---
 
