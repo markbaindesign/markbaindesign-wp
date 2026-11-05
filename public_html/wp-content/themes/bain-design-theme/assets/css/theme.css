@@ -1996,22 +1996,45 @@
     .search-result:hover & { color: var(--clay); }
   }
 
-  /* Search empty state */
+  /* Search empty state. Left-aligned, like every other page on the site:
+     base.css sets headings to text-align: left outside any layer, so the
+     old centred block left its heading hanging on the left while the
+     sentence under it sat in the middle of the page. */
   .search-empty {
-    padding: var(--space-8) var(--gutter);
-    text-align: center;
+    padding: var(--space-8) 0 var(--space-9);
+    max-width: 60ch;
   }
 
-  .search-empty h2 {
-    font-size: var(--type-24);
-    margin-bottom: var(--space-3);
+  .search-empty__title {
+    font-size: var(--type-32);
+    margin: var(--space-2) 0 var(--space-4);
   }
 
-  .search-empty p {
-    font-size: var(--type-16);
+  .search-empty__lead {
+    font-size: var(--type-18);
     color: var(--graphite);
-    max-width: 50ch;
-    margin: 0 auto;
+    margin: 0 0 var(--space-6);
+  }
+
+  .search-empty__lead em {
+    font-family: var(--font-mono);
+    font-style: normal;
+    color: var(--ink);
+  }
+
+  .search-empty__form {
+    margin-bottom: var(--space-7);
+  }
+
+  .search-empty__routes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+    font-family: var(--font-mono);
+    font-size: var(--type-14);
   }
 
   /* Search pagination */
