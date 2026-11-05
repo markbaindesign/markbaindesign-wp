@@ -3815,9 +3815,16 @@ body .wpcf7 form .wpcf7-spam-blocked { border-color: var(--clay); }
   .e404-cat--gala .e404-frame { color: var(--clay); }
   .e404-cat--sal  .e404-frame { color: var(--graphite); }
 
+  /* An h1 since BD-203, so it has to undo base.css's heading styles: that
+     rule sets 700 and text-align: left on every h1, and the page is centred
+     and unbold. @layer error404 is declared after @layer base, so these win
+     on layer order rather than specificity. */
   .e404-msg {
     font-family: var(--font-mono);
     font-size: var(--type-16);
+    font-weight: 400;
+    letter-spacing: normal;
+    text-align: center;
     color: var(--pencil);
     line-height: var(--leading-loose);
     margin: 0;
@@ -4060,5 +4067,26 @@ body .wpcf7 form .wpcf7-spam-blocked { border-color: var(--clay); }
   .bain-body-copy > :first-child,
   .entry-content  > :first-child {
     margin-top: 0;
+  }
+}
+
+/* ----- Reduced motion ------------------------------------------------
+   Unlayered and !important on purpose: this has to beat every transition
+   and animation in every layer above, and a blanket override is the whole
+   point. Honours prefers-reduced-motion across the theme (WCAG 2.2.2,
+   BD-204). The pet script makes its own check and parks the cats rather
+   than walking them; .is-still stops their sprite cycling too. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .bain-pet.is-still .bain-pet__sprite {
+    animation: none !important;
   }
 }

@@ -70,6 +70,18 @@ not linked below.
   never render its map or geocode an address. With no constant defined, an
   admin notice on the Clients screen says so rather than leaving the field
   silently blank. The key itself is config, not repo content (BD-191).
+- The 404 page had no heading at all. The message is an H1 now, with the
+  weight and alignment `base.css` applies to headings undone so it looks the
+  same (WCAG 1.3.1, BD-203).
+- Each case study gallery button held nothing but an image with an empty
+  `alt`, so a screen reader announced "button" and no more. They carry an
+  `aria-label` naming the screen and the total (WCAG 4.1.2, BD-201).
+- Heading levels skipped on three templates: H1 to H3 on the about page and a
+  case study, and H1, H3, H4, H3 on a testimonial. Section headings are H2 and
+  card titles H3 throughout (WCAG 1.3.1, BD-202).
+- `prefers-reduced-motion` appeared nowhere in the theme. A blanket override
+  now drops every transition and animation, and the pet script parks the cats
+  asleep rather than walking them across the viewport (WCAG 2.2.2, BD-204).
 
 - `CLAUDE.md`'s Deployment section now describes the sparse-checkout git
   worktree production actually pulls into, with the backup, drift check, ACF

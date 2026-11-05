@@ -32,7 +32,7 @@ get_header();
 			</div>
 		</div>
 
-		<p class="e404-msg">Nothing here.<br>The cats looked, too.</p>
+		<h1 class="e404-msg">Nothing here.<br>The cats looked, too.</h1>
 	</div>
 
 	<nav class="e404-nav" aria-label="Find your way back">

@@ -195,7 +195,7 @@ bain_breadcrumb( array(
 	<div class="bain-wrap">
 		<div class="nw-linked-project__header">
 			<span class="nw-linked-project__section-label" aria-hidden="true">B /</span>
-			<h3 class="nw-linked-project__h3"><?php echo count( $related_projects ) === 1 ? 'The project this is about' : 'The projects this is about'; ?></h3>
+			<h2 class="nw-linked-project__h3"><?php echo count( $related_projects ) === 1 ? 'The project this is about' : 'The projects this is about'; ?></h2>
 		</div>
 		<?php foreach ( $related_projects as $rp ) :
 			$p_id    = $rp['ID'];
@@ -211,7 +211,7 @@ bain_breadcrumb( array(
 			<div class="nw-linked-project__body">
 				<div>
 					<?php bain_meta_bracket( 'case study / ' . esc_html( $p_year ) ); ?>
-					<h4 class="nw-linked-project__title"><?php echo esc_html( $p_title ); ?><span class="nw-linked-project__dot">.</span></h4>
+					<h3 class="nw-linked-project__title"><?php echo esc_html( $p_title ); ?><span class="nw-linked-project__dot">.</span></h3>
 					<p class="nw-linked-project__desc">Brief, approach, outcome and the screens that ended up in the production build. The full write-up.</p>
 				</div>
 				<div class="nw-linked-project__cta">read the case study &rarr;</div>
@@ -251,7 +251,7 @@ bain_breadcrumb( array(
 	<div class="bain-wrap">
 		<div class="nw-others__header">
 			<span class="nw-others__label" aria-hidden="true">C /</span>
-			<h3 class="nw-others__h3">Other voices</h3>
+			<h2 class="nw-others__h3">Other voices</h2>
 		</div>
 		<div class="nw-others__grid">
 			<?php foreach ( $other_posts as $other ) :

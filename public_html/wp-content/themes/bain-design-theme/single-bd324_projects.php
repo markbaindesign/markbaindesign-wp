@@ -207,15 +207,26 @@ while ( have_posts() ) :
 		);
 	}
 	if ( ! empty( $gallery_items ) ) :
-		$big         = $gallery_items[0];
-		$right       = array( $gallery_items[1] ?? null, $gallery_items[2] ?? null );
-		$extra_count = max( 0, count( $gallery_items ) - 3 );
+		$big           = $gallery_items[0];
+		$right         = array( $gallery_items[1] ?? null, $gallery_items[2] ?? null );
+		$extra_count   = max( 0, count( $gallery_items ) - 3 );
+		$gallery_total = count( $gallery_items );
+		/* Each trigger holds nothing but an image with an empty alt, so without
+		   this a screen reader announces "button" and no more (BD-201). */
+		$gallery_label = function ( $index ) use ( $gallery_total ) {
+			return sprintf(
+				/* translators: 1: screen number, 2: total screens. */
+				__( 'Open screen %1$d of %2$d', 'bain-design-theme' ),
+				$index + 1,
+				$gallery_total
+			);
+		};
 	?>
 	<section class="bain-project__gallery" data-gallery="<?php echo esc_attr( wp_json_encode( $gallery_items ) ); ?>">
 		<div class="bain-wrap">
 			<?php bain_project__section_inline( '04', 'Selected screens' ); ?>
 			<div class="bain-project__gallery-grid">
-				<button type="button" class="bain-project__gallery-trigger bain-project__gallery-trigger--big" data-gallery-index="0">
+				<button type="button" class="bain-project__gallery-trigger bain-project__gallery-trigger--big" data-gallery-index="0" aria-label="<?php echo esc_attr( $gallery_label( 0 ) ); ?>">
 					<?php echo wp_get_attachment_image( $big['id'], 'full', false, array( 'class' => 'bain-project__gallery-big' ) ); ?>
 				</button>
 				<div class="bain-project__gallery-stack">
@@ -223,7 +234,7 @@ while ( have_posts() ) :
 						if ( ! $img ) { continue; }
 						$is_last = ( 1 === $i && $extra_count > 0 );
 					?>
-					<button type="button" class="bain-project__gallery-trigger" data-gallery-index="<?php echo esc_attr( $i + 1 ); ?>">
+					<button type="button" class="bain-project__gallery-trigger" data-gallery-index="<?php echo esc_attr( $i + 1 ); ?>" aria-label="<?php echo esc_attr( $gallery_label( $i + 1 ) ); ?>">
 						<?php echo wp_get_attachment_image( $img['id'], 'large', false, array( 'class' => 'bain-project__gallery-small' ) ); ?>
 						<?php if ( $is_last ) : ?>
 						<span class="bain-project__gallery-more" aria-hidden="true">+<?php echo esc_html( $extra_count ); ?></span>
@@ -315,7 +326,7 @@ while ( have_posts() ) :
 
 				<?php foreach ( $related as $r ) : ?>
 				<a class="bain-project__related-card" href="<?php echo esc_url( get_permalink( $r ) ); ?>">
-					<h4 class="bain-project__related-title"><?php echo esc_html( get_the_title( $r ) ); ?></h4>
+					<h3 class="bain-project__related-title"><?php echo esc_html( get_the_title( $r ) ); ?></h3>
 					<span class="bain-project__related-link">view project &rarr;</span>
 				</a>
 				<?php endforeach; ?>
@@ -323,7 +334,7 @@ while ( have_posts() ) :
 				<?php if ( $archive ) : ?>
 				<a class="bain-project__related-card bain-project__related-card--all" href="<?php echo esc_url( $archive ); ?>">
 					<div>
-						<h4 class="bain-project__related-title">See all work</h4>
+						<h3 class="bain-project__related-title">See all work</h3>
 						<div class="bain-project__related-cta">cat case-studies.md &rarr;</div>
 					</div>
 				</a>
@@ -403,13 +414,13 @@ function bain_project__meta_row( $label, $value, $is_link = false, $url = '' ) {
 function bain_project__section_rail( $num, $label ) { ?>
 	<header class="bain-project__rail">
 		<div class="bain-project__rail-num" aria-hidden="true"><?php echo esc_html( $num ); ?></div>
-		<h3 class="bain-project__rail-label"><?php echo esc_html( $label ); ?></h3>
+		<h2 class="bain-project__rail-label"><?php echo esc_html( $label ); ?></h2>
 	</header>
 <?php }
 
 function bain_project__section_inline( $num, $label ) { ?>
 	<header class="bain-project__inline-head">
 		<span class="bain-project__inline-num" aria-hidden="true"><?php echo esc_html( $num ); ?> /</span>
-		<h3 class="bain-project__inline-label"><?php echo esc_html( $label ); ?></h3>
+		<h2 class="bain-project__inline-label"><?php echo esc_html( $label ); ?></h2>
 	</header>
 <?php }

@@ -235,7 +235,7 @@ $off_clock = array(
 		<div class="about-cta__band">
 			<div class="about-cta__copy">
 				<?php bain_meta_bracket( 'next', array( 'tag' => 'div' ) ); ?>
-				<h3 class="about-cta__heading">Still reading? Let's start with an email<span class="about-cta__dot">.</span></h3>
+				<h2 class="about-cta__heading">Still reading? Let's start with an email<span class="about-cta__dot">.</span></h2>
 				<p class="about-cta__sub">I read every one. Usually reply within a working day, or the next morning if you wrote at midnight in another timezone.</p>
 			</div>
 			<a class="about-cta__email" href="<?php echo antispambot( 'mailto:mark@bain.design' ); ?>">
