@@ -80,8 +80,10 @@ not linked below.
   case study, and H1, H3, H4, H3 on a testimonial. Section headings are H2 and
   card titles H3 throughout (WCAG 1.3.1, BD-202).
 - `prefers-reduced-motion` appeared nowhere in the theme. A blanket override
-  now drops every transition and animation, and the pet script parks the cats
-  asleep rather than walking them across the viewport (WCAG 2.2.2, BD-204).
+  now drops every transition and animation; the pet script parks the cats
+  asleep where they spawn rather than walking them across the viewport; and
+  the hero headline stops retyping itself, losing its caret and settling on
+  the words already in the markup (WCAG 2.2.2, BD-204).
 
 - `CLAUDE.md`'s Deployment section now describes the sparse-checkout git
   worktree production actually pulls into, with the backup, drift check, ACF
