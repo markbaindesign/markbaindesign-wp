@@ -144,10 +144,92 @@ ACF relationship fields store post IDs as serialized PHP integers: `a:1:{i:0;i:1
 
 ## Deployment
 
-1. Run `grunt build` — produces a zip in `/release`
-2. Run `grunt export` — archives the full WordPress install to `/export`
-3. Upload the archive to staging/production and run the import script
-4. Use Search-Replace-DB to update URLs in the database after import
+Production pulls from GitHub into a sparse-checkout git worktree. There is no
+Gruntfile, no package.json and no import script — the section that described
+those was a leftover from the pre-v3 Grunt/Sass era.
+
+```
+GIT_DIR         ~/applications/baindesign/public_html/.git-deploy
+WORK_TREE       /home/87217-68015.cloudwaysapps.com/ymknrbhwuy
+remote          https://github.com/markbaindesign/markbaindesign-wp.git
+branch          main
+sparse-checkout public_html/*
+```
+
+Only paths under `public_html/` are materialised, so repo-root files
+(`CLAUDE.md`, `CHANGELOG.md`, `.gitignore`, `.claude/`) never reach the server.
+Third-party plugins are untracked and a reset does not touch them.
+
+A shell alias for the worktree, used throughout below:
+
+```bash
+G="git --git-dir=.git-deploy --work-tree=/home/87217-68015.cloudwaysapps.com/ymknrbhwuy"
+```
+
+### Steps
+
+1. **Push `main` first.** The server pulls from GitHub, not from your machine.
+   A release that is only merged locally will not deploy.
+
+2. **Back up the two tracked directories:**
+
+   ```bash
+   ssh master_czajrvfzzm@178.62.31.106
+   cd ~/applications/baindesign/public_html
+   tar czf ~/bd-<version>-predeploy-$(date +%F).tar.gz \
+       -C wp-content themes/bain-design-theme plugins/bd-custom
+   ```
+
+3. **Check for drift before resetting.** `reset --hard` discards modified
+   tracked files:
+
+   ```bash
+   $G status --porcelain
+   ```
+
+   Untracked server-side entries (`logs/`, `conf/`, `ssl/`, `private_html/`,
+   `.cw/`, dotfiles) are normal. Any `M` line is drift — stop and diff it.
+
+4. **Deploy:**
+
+   ```bash
+   $G fetch origin main && $G reset --hard origin/main
+   wp cache flush && wp rewrite flush
+   ```
+
+5. **Import ACF field groups.** ACF Pro does not reliably let `acf-json` beat
+   the database copy on a cold request (see the dev-root `CLAUDE.md`), so any
+   new or changed field group needs an explicit import — wp-admin under Custom
+   Fields > Field Groups > Sync available, or a scripted
+   `acf_import_internal_post_type()`. Skipping this is not theoretical:
+   `group_portfolio_order` shipped in 3.1.0 and sat unimported until the 3.2.0
+   deploy.
+
+6. **Verify:**
+
+   ```bash
+   for u in / /about/ /case-studies/ /clients/ /services/ /testimonials/ /contact/; do
+       printf "%s %s\n" "$(curl -s -o /dev/null -w '%{http_code}' https://bain.design$u)" "$u"
+   done
+   grep -i 'fatal error' ~/applications/baindesign/logs/backend_wordpress-*.error.log | tail
+   ```
+
+   Also confirm the theme and plugin report the same version:
+   `grep -m1 Version wp-content/themes/bain-design-theme/style.css` and the
+   same in `wp-content/plugins/bd-custom/bd-custom.php`.
+
+### Things that bite
+
+- **CLI PHP is not the PHP serving the site.** `php -v` over SSH reports 8.2.35.
+  The app's FPM pool is `/etc/php/8.3/fpm/pool.d/ymknrbhwuy-83.conf`, so pages
+  run on 8.3. Check the pool, not the CLI.
+- **Local Contact Form 7 is 3.8.1 (the mu-plugin); production runs 6.2.4.1.**
+  CF7 behaviour tested locally does not predict production.
+- Staging has its own app and would need its own worktree; not wired up yet
+  (BD-159).
+
+Worth doing: fold steps 1–6 into a deploy script in the repo so this is one
+command rather than a remembered incantation.
 
 ## Asana
 

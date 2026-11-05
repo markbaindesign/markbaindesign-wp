@@ -56,6 +56,11 @@ not linked below.
   heading hung on the left of a full-width box and the sentence sat in the
   middle of the page (BD-180).
 
+- `CLAUDE.md`'s Deployment section now describes the sparse-checkout git
+  worktree production actually pulls into, with the backup, drift check, ACF
+  import and verification steps. It documented a Grunt build and an import
+  script, none of which exist in the repo (BD-174).
+
 ### Fixed
 
 - A project's "Related projects" chooser offered the project being edited as one
