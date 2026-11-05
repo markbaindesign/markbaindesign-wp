@@ -2577,6 +2577,9 @@
     letter-spacing: -0.03em;
     line-height: 1.05;
     margin: 16px 0 24px;
+    /* Client names such as IsolarXWorks are single unbroken strings wider
+       than a small phone's column, and ran past the page edge at 320px. */
+    overflow-wrap: anywhere;
   }
   .bain-client__title-dot { color: var(--clay); }
   .bain-client__tagline {
