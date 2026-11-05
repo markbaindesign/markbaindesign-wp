@@ -2463,7 +2463,12 @@
   }
   .bain-project__related-title { font-size: 22px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
   .bain-project__related-link { margin-top: auto; font-family: var(--font-mono); font-size: 13px; color: var(--link); text-decoration: underline; }
-  .bain-project__related-cta { margin-top: 12px; font-family: var(--font-mono); font-size: 13px; color: var(--clay); }
+  /* The wrapper exists only to group the heading and the CTA in the markup.
+     Dissolving it makes both direct flex children of the card, so the CTA can
+     sit on the card's bottom edge where the sibling cards put "view
+     project" instead of floating under the heading. */
+  .bain-project__related-card--all > div { display: contents; }
+  .bain-project__related-cta { margin-top: auto; font-family: var(--font-mono); font-size: 13px; color: var(--clay); }
 
   /* Pager */
   .bain-project__pager { padding: 32px var(--gutter); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
