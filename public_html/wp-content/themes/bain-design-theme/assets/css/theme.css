@@ -189,7 +189,12 @@
     cursor: pointer;
   }
 
-  @media (max-width: 640px) {
+  /* 1000px, not 640px: the brand, the full nav and the search form only sit
+     on one line from 1000px up. Below that the header wrapped to two and
+     three lines, and under about 720px the nav overflowed the page and every
+     template scrolled sideways. The [menu] toggle now takes over before any
+     of that starts. */
+  @media (max-width: 1000px) {
     .site-header__nav { display: none; }
     .site-header__nav.is-open {
       display: flex;
@@ -2199,7 +2204,11 @@
     transform: translateX(var(--space-1));
   }
 
-  @media (max-width: 760px) {
+  /* 1000px matches the width at which the site header stops fitting on one
+     line, so the whole page changes shape at one point rather than two.
+     Between 760px and 1000px the row still used leader dots, which left
+     long names wrapping onto two lines beside a four-dot stub. */
+  @media (max-width: 1000px) {
     /* Letter above its rows, and the metadata under the name: at this width
        there is no slack left for a leader to fill. */
     .client-index__group {
