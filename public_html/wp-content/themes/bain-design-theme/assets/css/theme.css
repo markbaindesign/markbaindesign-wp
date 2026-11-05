@@ -3146,6 +3146,10 @@ body .wpcf7 form .wpcf7-spam-blocked { border-color: var(--clay); }
     overflow-wrap: break-word;
   }
   .nw-card--long .nw-card__quote { font-size: 22px; }
+  /* One and a half times the base 18px, set per testimonial by the
+     "Show large on the archive" toggle. Declared after --long so a card that
+     is both takes the larger size. */
+  .nw-card--large .nw-card__quote { font-size: 27px; }
   .nw-card--pinned .nw-card__quote { color: var(--paper); }
   .nw-card__quote-mark { color: var(--clay); }
   .nw-card__attribution {

@@ -56,6 +56,11 @@ not linked below.
   heading hung on the left of a full-width box and the sentence sat in the
   middle of the page (BD-180).
 
+- Both case study galleries take any number of images. Approach images were
+  capped at 2 and the showcase gallery at 3. The approach grid wraps onto
+  further rows, and the showcase gallery already counted the overflow on its
+  third tile and opened the rest in the lightbox (BD-189).
+
 - `CLAUDE.md`'s Deployment section now describes the sparse-checkout git
   worktree production actually pulls into, with the backup, drift check, ACF
   import and verification steps. It documented a Grunt build and an import
@@ -66,6 +71,10 @@ not linked below.
   beat the database copy on a cold request, and its own modified-timestamp
   check lives inside the JSON file and is not bumped by a hand edit. Ported
   from the NORE project, as the dev-root `CLAUDE.md` asks (BD-174).
+
+- A "Show large on the archive" toggle per testimonial. When it is on, the
+  card's excerpt renders at 27px rather than 18px — one and a half times the
+  base — on the Nice Words archive only (BD-190).
 
 ### Fixed
 

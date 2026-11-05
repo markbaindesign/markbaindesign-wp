@@ -128,7 +128,9 @@ while ( have_posts() ) :
 
 					<?php if ( ! empty( $a_gallery ) ) : ?>
 					<div class="bain-project__approach-grid">
-						<?php foreach ( array_slice( (array) $a_gallery, 0, 2 ) as $img ) :
+						<?php /* No slice: the field takes any number of images and the
+						        two-column grid wraps them onto further rows (BD-189). */ ?>
+						<?php foreach ( (array) $a_gallery as $img ) :
 							$id = is_array( $img ) ? ( $img['ID'] ?? 0 ) : (int) $img;
 							if ( $id ) {
 								echo wp_get_attachment_image( $id, 'large', false, array( 'class' => 'bain-project__approach-img' ) );

@@ -169,10 +169,12 @@ function bain_nw_short_quote( $post ) {
 					$c_pinned = (bool) get_post_meta( $c_id, '_nw_featured', true );
 					$c_quote  = bain_nw_short_quote( $card );
 					$c_long   = strlen( $card->post_content ) > 600;
+					$c_large  = (bool) get_post_meta( $c_id, 'display_large', true );
 
 					$card_class = 'nw-card';
 					if ( $c_pinned ) { $card_class .= ' nw-card--pinned'; }
 					if ( $c_long )   { $card_class .= ' nw-card--long'; }
+					if ( $c_large )  { $card_class .= ' nw-card--large'; }
 				?>
 				<article id="nw-<?php echo esc_attr( $c_id ); ?>" class="<?php echo esc_attr( $card_class ); ?>">
 
