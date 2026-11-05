@@ -160,11 +160,19 @@ Only paths under `public_html/` are materialised, so repo-root files
 (`CLAUDE.md`, `CHANGELOG.md`, `.gitignore`, `.claude/`) never reach the server.
 Third-party plugins are untracked and a reset does not touch them.
 
-A shell alias for the worktree, used throughout below:
+Two shell aliases, used throughout below:
 
 ```bash
 G="git --git-dir=.git-deploy --work-tree=/home/87217-68015.cloudwaysapps.com/ymknrbhwuy"
+WP="php8.3 $(which wp)"
 ```
+
+`WP`, not a bare `wp`: the server's default CLI is PHP 8.2.35, and WP-CLI's
+own Composer dependencies require 8.3, so a bare `wp` dies with "Composer
+detected issues in your platform" before WordPress loads. Commands that do not
+bootstrap WordPress (`wp db query`, `wp core version`) survive it, which makes
+the problem easy to miss. Verified 2026-11-05: `wp option get siteurl` fails,
+`php8.3 $(which wp) option get siteurl` returns `https://bain.design`.
 
 ### Steps
 
@@ -194,7 +202,7 @@ G="git --git-dir=.git-deploy --work-tree=/home/87217-68015.cloudwaysapps.com/ymk
 
    ```bash
    $G fetch origin main && $G reset --hard origin/main
-   wp cache flush && wp rewrite flush
+   $WP cache flush && $WP rewrite flush
    ```
 
 5. **Import ACF field groups.** ACF Pro does not reliably let `acf-json` beat
@@ -204,7 +212,7 @@ G="git --git-dir=.git-deploy --work-tree=/home/87217-68015.cloudwaysapps.com/ymk
    until the 3.2.0 deploy.
 
    ```bash
-   wp eval-file wp-content/plugins/bd-custom/scripts/acf-sync.php
+   $WP eval-file wp-content/plugins/bd-custom/scripts/acf-sync.php
    ```
 
    It imports every JSON-sourced group unconditionally, rather than trusting
@@ -229,7 +237,8 @@ G="git --git-dir=.git-deploy --work-tree=/home/87217-68015.cloudwaysapps.com/ymk
 
 - **CLI PHP is not the PHP serving the site.** `php -v` over SSH reports 8.2.35.
   The app's FPM pool is `/etc/php/8.3/fpm/pool.d/ymknrbhwuy-83.conf`, so pages
-  run on 8.3. Check the pool, not the CLI.
+  run on 8.3. Check the pool, not the CLI. The same mismatch is why every
+  WP-CLI command that bootstraps WordPress needs the `$WP` prefix above.
 - **Local Contact Form 7 is 3.8.1 (the mu-plugin); production runs 6.2.4.1.**
   CF7 behaviour tested locally does not predict production.
 - Staging has its own app and would need its own worktree; not wired up yet
