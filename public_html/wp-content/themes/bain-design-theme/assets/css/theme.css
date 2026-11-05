@@ -1640,7 +1640,8 @@
 
   .services-sidebar {
     position: sticky;
-    top: var(--space-6);
+    /* Clear the sticky site header, or the sidebar scrolls under it. */
+    top: calc(var(--header-h) + var(--space-6));
     border-right: 1px solid var(--rule-soft);
     padding-right: var(--space-5);
   }
@@ -2376,7 +2377,8 @@
     margin-bottom: 80px;
     &:last-child { margin-bottom: 96px; }
   }
-  .bain-project__rail { position: sticky; top: 32px; align-self: start; }
+  /* Offset by the sticky site header's height, or the rail passes under it. */
+  .bain-project__rail { position: sticky; top: calc(var(--header-h) + 32px); align-self: start; }
   .bain-project__rail-num { font-family: var(--font-mono); font-size: 13px; color: var(--pencil); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
   .bain-project__rail-label { font-size: 32px; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
 

@@ -106,4 +106,8 @@
   /* ----- Layout ----- */
   --max-w: 1280px;
   --gutter: 24px;
+  /* .site-header is sticky at top: 0 and stands this tall: 14px of padding
+     top and bottom, a 39px row and its 1px bottom border. Anything else that
+     sticks has to clear it, or it scrolls underneath. */
+  --header-h: 68px;
 }
