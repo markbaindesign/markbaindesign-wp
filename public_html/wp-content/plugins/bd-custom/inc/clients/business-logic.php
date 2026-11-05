@@ -144,9 +144,18 @@ function bd324_get_client_meta($client_id)
         ];
     }
 
-    // Location
-    $client_location = get_field('client_location', $client_id) ?? '';
-    if ($client_location) {
+    // Location. An ACF google_map field returns an array, not a string, so
+    // this used to put "Array" in the meta list. Formatted the same way
+    // single-bd324_clients.php does it: city and country if they are there,
+    // the raw address if they are not.
+    $client_location = get_field('client_location', $client_id);
+    if (is_array($client_location)) {
+        $city    = $client_location['city'] ?? '';
+        $country = $client_location['country_short'] ?? ($client_location['country'] ?? '');
+        $raw     = $client_location['address'] ?? '';
+        $client_location = $city ? trim($city . ($country ? ', ' . $country : '')) : $raw;
+    }
+    if (is_string($client_location) && '' !== $client_location) {
         $meta[] = [
             'label' => 'Location',
             'value' => $client_location,

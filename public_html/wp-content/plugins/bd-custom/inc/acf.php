@@ -85,3 +85,45 @@ function BD092_acf_exclude_self_from_related_projects($args, $field, $post_id)
     return $args;
 }
 add_filter('acf/fields/relationship/query/key=field_bain_proj_related', 'BD092_acf_exclude_self_from_related_projects', 10, 3);
+
+/**
+ * Hand ACF a Google Maps API key, if one has been defined.
+ *
+ * The Clients group's "Client Location" field is an ACF google_map, and that
+ * field cannot render its map or geocode an address without a Maps JavaScript
+ * API key. Nothing registered one, which is why the field has never worked and
+ * why no client has a location stored (BD-191).
+ *
+ * Define BD092__GOOGLE_MAPS_API_KEY in wp-config.php on each environment. It
+ * deliberately is not committed: the key belongs in config, not in the repo,
+ * and it should be restricted by HTTP referrer in the Google Cloud console.
+ */
+function BD092_acf_google_map_api_key($api)
+{
+    if (defined('BD092__GOOGLE_MAPS_API_KEY') && BD092__GOOGLE_MAPS_API_KEY) {
+        $api['key'] = BD092__GOOGLE_MAPS_API_KEY;
+    }
+
+    return $api;
+}
+add_filter('acf/fields/google_map/api', 'BD092_acf_google_map_api_key');
+
+/**
+ * Tell an editor why the map is blank, rather than leaving them guessing.
+ */
+function BD092_acf_google_map_notice()
+{
+    if (defined('BD092__GOOGLE_MAPS_API_KEY') && BD092__GOOGLE_MAPS_API_KEY) {
+        return;
+    }
+
+    $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+    if (!$screen || 'bd324_clients' !== $screen->post_type) {
+        return;
+    }
+
+    echo '<div class="notice notice-warning"><p>'
+        . esc_html__('Client Location needs a Google Maps API key. Define BD092__GOOGLE_MAPS_API_KEY in wp-config.php.', 'bd-custom')
+        . '</p></div>';
+}
+add_action('admin_notices', 'BD092_acf_google_map_notice');

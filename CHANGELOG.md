@@ -60,6 +60,16 @@ not linked below.
   capped at 2 and the showcase gallery at 3. The approach grid wraps onto
   further rows, and the showcase gallery already counted the overflow on its
   third tile and opened the rest in the lightbox (BD-189).
+- `bd324_get_client_meta()` put "Array" in a client's meta list for Location.
+  The field is an ACF `google_map`, which returns an array; it is now
+  formatted as city and country, or the raw address, the same way
+  `single-bd324_clients.php` already did it (BD-191).
+- ACF is handed a Google Maps API key through
+  `acf/fields/google_map/api`, read from `BD092__GOOGLE_MAPS_API_KEY` in
+  `wp-config.php`. Nothing registered one, so the Client Location field could
+  never render its map or geocode an address. With no constant defined, an
+  admin notice on the Clients screen says so rather than leaving the field
+  silently blank. The key itself is config, not repo content (BD-191).
 
 - `CLAUDE.md`'s Deployment section now describes the sparse-checkout git
   worktree production actually pulls into, with the backup, drift check, ACF
