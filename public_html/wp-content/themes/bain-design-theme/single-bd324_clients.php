@@ -31,13 +31,8 @@ while ( have_posts() ) :
 	$prev         = bain_client_adjacent( 'prev' );
 	$next         = bain_client_adjacent( 'next' );
 
-	$location_label = '';
-	if ( ! empty( $location ) ) {
-		$city    = $location['city'] ?? '';
-		$country = $location['country_short'] ?? $location['country'] ?? '';
-		$raw     = $location['address'] ?? '';
-		$location_label = $city ? trim( $city . ( $country ? ', ' . $country : '' ) ) : $raw;
-	}
+	// Client Location is a plain text field, typed as it should read.
+	$location_label = is_string( $location ) ? trim( $location ) : '';
 
 	// Most client records hold a name and an industry term and nothing else, so
 	// the body sections have to be able to be absent without leaving the page as

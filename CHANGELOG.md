@@ -60,16 +60,15 @@ not linked below.
   capped at 2 and the showcase gallery at 3. The approach grid wraps onto
   further rows, and the showcase gallery already counted the overflow on its
   third tile and opened the rest in the lightbox (BD-189).
-- `bd324_get_client_meta()` put "Array" in a client's meta list for Location.
-  The field is an ACF `google_map`, which returns an array; it is now
-  formatted as city and country, or the raw address, the same way
-  `single-bd324_clients.php` already did it (BD-191).
-- ACF is handed a Google Maps API key through
-  `acf/fields/google_map/api`, read from `BD092__GOOGLE_MAPS_API_KEY` in
-  `wp-config.php`. Nothing registered one, so the Client Location field could
-  never render its map or geocode an address. With no constant defined, an
-  admin notice on the Clients screen says so rather than leaving the field
-  silently blank. The key itself is config, not repo content (BD-191).
+- Client Location is a plain text field rather than an ACF `google_map`. The
+  map field never worked: nothing registered a Google Maps API key, so it
+  could not render or geocode, and no client has a location stored. Its only
+  use is a Location line reading city and country, which does not justify a
+  Google Cloud project with billing and a third-party script. Type it as it
+  should read ("London, UK"). `bd324_get_client_meta()` and
+  `single-bd324_clients.php` read it as a string, which also ends the meta
+  list printing "Array" for it. The short-lived API-key filter and admin
+  notice are gone (BD-191).
 - The 404 page had no heading at all. The message is an H1 now, with the
   weight and alignment `base.css` applies to headings undone so it looks the
   same (WCAG 1.3.1, BD-203).

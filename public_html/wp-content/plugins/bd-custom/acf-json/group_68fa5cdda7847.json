@@ -93,8 +93,8 @@
             "label": "Client Location",
             "name": "client_location",
             "aria-label": "",
-            "type": "google_map",
-            "instructions": "",
+            "type": "text",
+            "instructions": "City and country, as it should read on the client page, e.g. \"London, UK\".",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -102,11 +102,12 @@
                 "class": "",
                 "id": ""
             },
-            "center_lat": "",
-            "center_lng": "",
-            "zoom": "",
-            "height": "",
-            "allow_in_bindings": 0
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "London, UK",
+            "prepend": "",
+            "append": ""
         }
     ],
     "location": [
@@ -128,5 +129,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-   "modified": 1718371200
+   "modified": 1795651200
 }
