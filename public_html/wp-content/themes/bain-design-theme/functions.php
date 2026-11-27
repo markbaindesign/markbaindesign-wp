@@ -92,6 +92,17 @@ add_action( 'wp_enqueue_scripts', function () {
 		true
 	);
 
+	// Cat runner mini-game (BD-068) — only on the 404 page.
+	if ( is_404() ) {
+		wp_enqueue_script(
+			'bain-cat-runner',
+			get_theme_file_uri( 'assets/js/cat-runner.js' ),
+			array(),
+			$ver,
+			true
+		);
+	}
+
 	// D3-powered tools timeline — only on its own archive.
 	if ( is_post_type_archive( 'bd324_tools' ) ) {
 		wp_enqueue_script(

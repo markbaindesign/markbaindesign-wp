@@ -3849,6 +3849,38 @@ body .wpcf7 form .wpcf7-spam-blocked { border-color: var(--clay); }
   }
   .e404-nav a:hover { border-color: var(--link); }
 
+  /* Cat runner (BD-068). Without JavaScript the static cats stay; once
+     cat-runner.js starts it adds .is-game and the canvas takes their place. */
+  .e404-game {
+    /* The stage shrink-wraps the 404 numeral, so size off the viewport. */
+    width: min(760px, 100vw - 2 * var(--gutter));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .e404-game__canvas,
+  .e404-game__hint { display: none; }
+
+  .e404-game.is-game .e404-cats { display: none; }
+  .e404-game.is-game .e404-game__canvas {
+    display: block;
+    max-width: 100%;
+    cursor: pointer;
+    touch-action: none;
+    border-radius: 2px;
+  }
+  .e404-game.is-game .e404-game__hint {
+    display: block;
+    margin: 0;
+    font-size: var(--type-13);
+    color: var(--graphite);
+  }
+  .e404-game__canvas:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 4px;
+  }
+
   @media (max-width: 480px) {
     .e404-cats { gap: var(--space-5); }
     .e404-nav  { gap: var(--space-4); }
