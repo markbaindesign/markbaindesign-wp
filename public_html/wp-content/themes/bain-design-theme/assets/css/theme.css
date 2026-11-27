@@ -6,7 +6,7 @@
 /* Layer order. `base` is base.css's layer and comes first so component
    styles here win over its element styles — see the note at the top of
    base.css. */
-@layer base, layout, header, footer, hero, sections, about, contact, services, about-page, archive, single, testimonials, tools-timeline, error404, styleguide, prose, wp;
+@layer base, layout, header, footer, hero, sections, about, contact, services, about-page, archive, single, testimonials, tools-timeline, open-source, error404, styleguide, prose, wp;
 
 /* ----- Dropdown visibility — unlayered to beat @layer header specificity ----- */
 .nav-dropdown { display: none; }
@@ -4067,6 +4067,396 @@ body .wpcf7 form .wpcf7-spam-blocked { border-color: var(--clay); }
   .bain-body-copy > :first-child,
   .entry-content  > :first-child {
     margin-top: 0;
+  }
+}
+
+/* ----- Open source (bd324_open_source) --------------------------------
+   Index, and the theme / plugin / contribution singles. Templates in
+   templates/open-source/, render helpers in inc/open-source.php. */
+@layer open-source {
+
+  /* Not otherwise loaded by the theme; the card's download link uses it. */
+  .screen-reader-text {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* --- Index ------------------------------------------------------- */
+  /* graphite, not the header's pencil: pencil on paper fails AA contrast. */
+  .os-intro { max-width: 62ch; color: var(--graphite); }
+  .os-intro > p { margin: 0 0 var(--space-3); }
+  .os-intro > p:last-child { margin-bottom: 0; }
+
+  .os-figures {
+    padding: var(--space-6) var(--gutter);
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper-pure);
+  }
+  .os-figures .bain-wrap { padding: 0; }
+  .os-figures__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+    gap: var(--space-5);
+    margin: 0;
+  }
+  .os-figures__item {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-1);
+    border-left: 2px solid var(--clay);
+    padding-left: var(--space-3);
+  }
+  .os-figures__value {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: var(--type-44);
+    line-height: 1;
+    letter-spacing: var(--tracking-tight);
+    color: var(--ink);
+  }
+  .os-figures__label {
+    font-family: var(--font-mono);
+    font-size: var(--type-13);
+    color: var(--graphite);
+    text-transform: lowercase;
+  }
+  .os-figures__source,
+  .os-spec__source {
+    margin: var(--space-4) 0 0;
+    font-family: var(--font-mono);
+    font-size: var(--type-12);
+    color: var(--graphite);
+  }
+  .os-figures__source::before,
+  .os-spec__source::before {
+    content: "● ";
+    color: var(--phosphor);
+  }
+
+  .os-section { padding: var(--space-8) var(--gutter) 0; }
+  .os-section .bain-wrap { padding: 0; }
+  .os-section__head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+  }
+  .os-section__num {
+    font-family: var(--font-mono);
+    font-size: var(--type-13);
+    color: var(--graphite);
+    letter-spacing: 0.08em;
+  }
+  .os-section__label {
+    font-size: var(--type-32);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+
+  .os-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: var(--space-5);
+  }
+
+  /* Card: the title link is stretched over the whole card, so the card
+     clicks through to the entry; the download link sits above it. */
+  .os-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper-pure);
+    border: 1px solid var(--rule);
+    transition: border-color var(--dur-2) var(--ease-1), box-shadow var(--dur-2) var(--ease-1);
+  }
+  .os-card:hover,
+  .os-card:focus-within {
+    border-color: var(--ink);
+    box-shadow: var(--shadow-press);
+  }
+  .os-card__media {
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper-deep);
+    overflow: hidden;
+  }
+  .os-card__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: top;
+  }
+  .os-card__img--banner { aspect-ratio: 1544 / 500; }
+  .os-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    flex: 1;
+  }
+  .os-card__title {
+    font-size: var(--type-24);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .os-card__link {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .os-card__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .os-card__link:focus-visible { outline: none; }
+  .os-card:has(.os-card__link:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .os-card__excerpt {
+    margin: 0;
+    color: var(--graphite);
+    font-size: var(--type-16);
+  }
+  .os-card__figures {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--type-13);
+    color: var(--ink);
+  }
+  .os-card__figures .meta-bracket { font-size: var(--type-12); color: var(--graphite); }
+  .os-card__status { margin: 0; }
+  .os-card__actions {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px dashed var(--rule);
+    font-family: var(--font-mono);
+    font-size: var(--type-13);
+  }
+  .os-card__download {
+    position: relative;
+    z-index: 1;
+    color: var(--clay-deep);
+    font-weight: 500;
+  }
+  .os-card__more { color: var(--graphite); margin-left: auto; }
+
+  /* --- Single: hero ------------------------------------------------ */
+  .os-hero {
+    padding: var(--space-8) var(--gutter) var(--space-6);
+  }
+  .os-hero .bain-wrap { padding: 0; }
+  .os-hero__title {
+    font-size: clamp(40px, 7vw, var(--type-96));
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: var(--space-3) 0 0;
+  }
+  .os-hero__dot { color: var(--clay); }
+  .os-hero__tagline {
+    max-width: 52ch;
+    margin: var(--space-4) 0 0;
+    font-size: var(--type-20);
+    color: var(--graphite);
+  }
+
+  /* --- Single: screenshot + spec panel ----------------------------- */
+  .os-showcase {
+    padding: 0 var(--gutter) var(--space-6);
+    border-bottom: 1px solid var(--rule);
+  }
+  .os-showcase .bain-wrap { padding: 0; }
+  .os-showcase__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+  .os-showcase__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    box-shadow: var(--shadow-press-2);
+  }
+  .os-showcase__side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    position: sticky;
+    top: calc(var(--header-h) + var(--admin-bar-h, 0px) + var(--space-4));
+  }
+  .os-showcase__icon {
+    width: 64px;
+    height: 64px;
+    border: 1px solid var(--rule);
+  }
+
+  /* The spec panel reads like a printed spec sheet. */
+  .os-spec {
+    border: 2px solid var(--ink);
+    background: var(--paper-pure);
+    padding: var(--space-4) var(--space-5);
+    font-family: var(--font-mono);
+  }
+  .os-spec__list { margin: 0; }
+  .os-spec__row {
+    display: grid;
+    grid-template-columns: minmax(0, 17ch) minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+    border-bottom: 1px dotted var(--rule);
+  }
+  .os-spec__row:last-child { border-bottom: 0; }
+  .os-spec__label .meta-bracket { font-size: var(--type-12); color: var(--graphite); }
+  .os-spec__value {
+    margin: 0;
+    font-size: var(--type-14);
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .os-spec__status {
+    margin: 0 0 var(--space-3);
+    font-size: var(--type-14);
+    line-height: var(--leading-normal);
+    color: var(--ink);
+  }
+  .os-spec__status .meta-bracket { display: block; margin-bottom: var(--space-2); color: var(--clay-deep); }
+  .os-spec__ticket { font-size: var(--type-14); }
+
+  .os-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .os-showcase__side .os-actions { flex-direction: column; align-items: stretch; }
+  .os-showcase__side .os-actions .bain-btn { justify-content: center; }
+
+  /* --- Single: sections -------------------------------------------- */
+  /* .entry-content (layer single) centres itself with padding; the story
+     sits flush under its section heading instead. */
+  .os-story { max-width: 68ch; margin: 0; padding: 0; }
+
+  .os-variations {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: var(--space-5);
+  }
+  .os-variations__figure { margin: 0; }
+  .os-variations__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+  }
+  .os-variations__caption { margin-top: var(--space-2); }
+
+  .os-changelog {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 68ch;
+  }
+  .os-changelog__release {
+    display: grid;
+    grid-template-columns: 10ch minmax(0, 1fr);
+    gap: var(--space-4);
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--rule);
+  }
+  .os-changelog__version {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--type-16);
+    color: var(--ink);
+  }
+  .os-changelog__notes ul { margin: 0; padding-left: 1.2em; }
+  .os-changelog__notes li { margin-bottom: var(--space-1); }
+  .os-changelog__all {
+    display: inline-block;
+    margin-top: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--type-14);
+  }
+
+  .os-reviews {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 68ch;
+    font-family: var(--font-mono);
+    font-size: var(--type-14);
+  }
+  .os-reviews__item {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-3) 0;
+    border-top: 1px dotted var(--rule);
+  }
+  .os-reviews__date { color: var(--graphite); white-space: nowrap; }
+
+  .os-case {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-width: 480px;
+    padding: var(--space-5);
+    background: var(--paper-pure);
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color var(--dur-2) var(--ease-1), box-shadow var(--dur-2) var(--ease-1);
+  }
+  .os-case:hover { border-color: var(--ink); box-shadow: var(--shadow-press); text-decoration: none; }
+  .os-case__title { font-size: var(--type-24); font-weight: 700; }
+  .os-case__link { font-family: var(--font-mono); font-size: var(--type-13); color: var(--graphite); }
+
+  /* --- CTA --------------------------------------------------------- */
+  .os-cta {
+    margin-top: var(--space-9);
+    padding: var(--space-8) var(--gutter);
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .os-cta .bain-wrap { padding: 0; }
+  .os-cta__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+  .os-cta__title { color: var(--paper); font-size: var(--type-44); margin: 0; letter-spacing: -0.02em; }
+  .os-cta__text { max-width: 60ch; margin: 0; color: var(--paper); }
+  .os-cta__text a { color: var(--paper); text-decoration: underline; }
+  .os-cta .bain-btn { background: var(--clay); border-color: var(--clay); color: var(--ink); }
+  .os-cta .bain-btn:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); box-shadow: 2px 2px 0 var(--clay); }
+  .os-cta .bain-btn:focus-visible { outline-color: var(--paper); }
+
+  @media (max-width: 900px) {
+    .os-showcase__grid { grid-template-columns: 1fr; }
+    .os-showcase__side { position: static; }
+    .os-changelog__release { grid-template-columns: 1fr; gap: var(--space-2); }
   }
 }
 

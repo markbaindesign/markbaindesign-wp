@@ -1,0 +1,34 @@
+{
+    "key": "group_bd324_open_source_index",
+    "title": "Open source index",
+    "fields": [
+        {
+            "key": "field_bd324_os_index_intro",
+            "label": "Open source intro",
+            "name": "open_source_intro",
+            "type": "textarea",
+            "instructions": "The paragraph under the heading on /open-source/. Leave blank to use the built-in text.",
+            "required": 0,
+            "rows": 4,
+            "new_lines": "wpautop"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "bd-settings"
+            }
+        ]
+    ],
+    "menu_order": 10,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Bain Design: editable intro for the open source index (a post type archive has no editor).",
+    "modified": 1795737600
+}

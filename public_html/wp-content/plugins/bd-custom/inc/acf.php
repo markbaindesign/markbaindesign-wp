@@ -27,6 +27,7 @@ add_filter('acf/settings/save_json/key=group_68fa5cdda7847', 'BD092_acf_json_sav
 add_filter('acf/settings/save_json/key=group_68fb299ce1b4a', 'BD092_acf_json_save_point'); // "Testimonials"
 add_filter('acf/settings/save_json/key=group_portfolio_order', 'BD092_acf_json_save_point'); // "Portfolio Ordering"
 add_filter('acf/settings/save_json/key=group_bd324_open_source', 'BD092_acf_json_save_point'); // "Open source entry"
+add_filter('acf/settings/save_json/key=group_bd324_open_source_index', 'BD092_acf_json_save_point'); // "Open source index"
 /**
  * Custom Load Point for ACF Local JSON
  */

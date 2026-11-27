@@ -309,10 +309,41 @@ function bd324_normalise_wporg_info( $kind, $body ) {
 		$info['tested']    = (string) ( $body['tested'] ?? '' );
 		$info['icon']      = esc_url_raw( (string) ( $icons['svg'] ?? $icons['2x'] ?? $icons['1x'] ?? '' ) );
 		$info['banner']    = esc_url_raw( (string) ( is_array( $banners ) ? ( $banners['high'] ?? $banners['low'] ?? '' ) : '' ) );
-		$info['changelog'] = wp_kses_post( (string) ( $body['sections']['changelog'] ?? '' ) );
+		$info['changelog'] = bd324_parse_wporg_changelog( (string) ( $body['sections']['changelog'] ?? '' ) );
 	}
 
 	return $info;
+}
+
+/**
+ * Split a plugin's changelog section into releases, newest first.
+ *
+ * wordpress.org renders the readme's "= 1.3.0 =" lines as <h4>, which would
+ * sit two levels below the page's h2. Splitting on them lets the template
+ * set its own heading level, and show only the latest few.
+ *
+ * @return array[] Each: version (string), html (sanitised body).
+ */
+function bd324_parse_wporg_changelog( $html ) {
+	$parts = preg_split( '#<h[1-6][^>]*>(.*?)</h[1-6]>#is', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+	if ( ! $parts || count( $parts ) < 3 ) {
+		return [];
+	}
+
+	$releases = [];
+	// $parts: [preamble, version, body, version, body, ...]
+	for ( $i = 1; $i + 1 < count( $parts ); $i += 2 ) {
+		$version = trim( wp_strip_all_tags( $parts[ $i ] ) );
+		$body    = trim( wp_kses_post( $parts[ $i + 1 ] ) );
+		if ( '' !== $version && '' !== $body ) {
+			$releases[] = [
+				'version' => html_entity_decode( $version, ENT_QUOTES ),
+				'html'    => $body,
+			];
+		}
+	}
+
+	return $releases;
 }
 
 /**
