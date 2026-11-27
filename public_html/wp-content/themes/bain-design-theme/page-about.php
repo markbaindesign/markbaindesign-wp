@@ -25,16 +25,6 @@ $principles = array(
 	array( 'title' => 'Around afterwards',                'body' => 'A care plan, a sensible email reply window, and version-tagged plugins so upgrades don\'t surprise you. The work isn\'t over at launch.' ),
 );
 
-$timeline = array(
-	array( 'year' => '2012', 'body' => 'Went full-time freelance after two years moonlighting. First clients: a small press, a magazine, a bicycle shop. All three are still on bain.design servers.' ),
-	array( 'year' => '2014', 'body' => 'Moved from Edinburgh to Barcelona. First non-UK client (Catalan bookshop chain). Started writing the editorial-flow plugin that would, six years later, become Plain Sitemap.' ),
-	array( 'year' => '2017', 'body' => 'Released Plain Sitemap on WordPress.org. 28,000 active installs at last count. No upsells, no admin UI, no newsletter modal.' ),
-	array( 'year' => '2019', 'body' => 'Released Slow Comments — a Disqus-replacement plugin built for two specific clients, then open-sourced. 4,000 installs and a small, polite Discord.' ),
-	array( 'year' => '2021', 'body' => 'Hired (briefly) by Noon Health as part-time staff. Returned to freelancing after six months — same clients, slightly better office chair.' ),
-	array( 'year' => '2024', 'body' => 'Khyentse Foundation grants platform shipped in five months. Most complex single engagement to date. Worth a tea sometime if you want the war stories.' ),
-	array( 'year' => '2026', 'body' => 'Currently taking two more projects for the year. If you are reading this in 2027, that probably also applies, but ask.' ),
-);
-
 $tools = array();
 if ( function_exists( 'bd324_get_tools_timeline' ) ) {
 	$year_start = '20260101';
