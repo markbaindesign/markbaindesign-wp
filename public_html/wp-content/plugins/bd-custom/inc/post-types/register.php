@@ -60,7 +60,32 @@ function bd324_register_all_post_types_and_taxonomies()
         'has_archive'   => true,
     ]);
 
+    bd324_register_post_type('bd324_open_source', [
+        'name'          => 'Open Source',
+        'singular_name' => 'Open Source Entry',
+        'plural_name'   => 'Open Source',
+        'menu_name'     => 'Open Source',
+        'menu_icon'     => 'dashicons-wordpress',
+        'menu_position' => 5,
+        'rewrite_slug'  => 'open-source',
+        'has_archive'   => true,
+        'supports'      => ['title', 'editor', 'thumbnail', 'excerpt', 'page-attributes'],
+    ]);
+
     // Register Taxonomies
+
+    // Picks an open source entry's single template. Not public: the index
+    // groups by type itself, so there are no type archives to serve.
+    bd324_register_taxonomy('open-source-type', ['bd324_open_source'], [
+        'singular_name'     => 'Type',
+        'plural_name'       => 'Types',
+        'menu_name'         => 'Types',
+        'rewrite_slug'      => 'open-source-type',
+        'public'            => false,
+        'show_tagcloud'     => false,
+        'show_in_nav_menus' => false,
+    ]);
+
     bd324_register_taxonomy('client-industry', ['bd324_clients'], [
         'singular_name' => 'Client Industry',
         'plural_name' => 'Client Industries',

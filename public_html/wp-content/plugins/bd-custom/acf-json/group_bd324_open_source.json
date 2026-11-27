@@ -1,0 +1,179 @@
+{
+    "key": "group_bd324_open_source",
+    "title": "Open source entry",
+    "fields": [
+        {
+            "key": "field_bd324_os_tab_wporg",
+            "label": "wordpress.org",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_bd324_os_wporg_slug",
+            "label": "wordpress.org slug",
+            "name": "wporg_slug",
+            "type": "text",
+            "instructions": "Themes and plugins only. The slug in the wordpress.org URL, e.g. ink-slip. Version, installs, rating, requirements and the download link come from wordpress.org using this.",
+            "required": 0,
+            "wrapper": { "width": "50" }
+        },
+        {
+            "key": "field_bd324_os_review_ticket_url",
+            "label": "Review ticket",
+            "name": "review_ticket_url",
+            "type": "url",
+            "instructions": "Themes only. The themes.trac review ticket. Shown only while the theme is not yet live on wordpress.org.",
+            "required": 0,
+            "wrapper": { "width": "50" }
+        },
+        {
+            "key": "field_bd324_os_tab_links",
+            "label": "Links",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_bd324_os_demo_url",
+            "label": "Demo URL",
+            "name": "demo_url",
+            "type": "url",
+            "instructions": "Optional. A live demo site.",
+            "required": 0,
+            "wrapper": { "width": "50" }
+        },
+        {
+            "key": "field_bd324_os_github_url",
+            "label": "GitHub URL",
+            "name": "github_url",
+            "type": "url",
+            "instructions": "Optional. The public source repository.",
+            "required": 0,
+            "wrapper": { "width": "50" }
+        },
+        {
+            "key": "field_bd324_os_related_case_study",
+            "label": "Related case study",
+            "name": "related_case_study",
+            "type": "relationship",
+            "instructions": "Optional. The client project this came out of.",
+            "required": 0,
+            "post_type": [ "bd324_projects" ],
+            "filters": [ "search" ],
+            "return_format": "id",
+            "min": 0,
+            "max": 1,
+            "taxonomy": [],
+            "elements": []
+        },
+        {
+            "key": "field_bd324_os_tab_theme",
+            "label": "Theme",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_bd324_os_variations",
+            "label": "Style variations",
+            "name": "variations",
+            "type": "gallery",
+            "instructions": "Themes only. One screenshot per style variation or palette. Each image's caption is shown as its name.",
+            "required": 0,
+            "return_format": "id",
+            "preview_size": "medium",
+            "insert": "append",
+            "library": "all",
+            "mime_types": "png, jpg, jpeg, webp"
+        },
+        {
+            "key": "field_bd324_os_tab_contribution",
+            "label": "Contribution",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_bd324_os_role",
+            "label": "Role",
+            "name": "role",
+            "type": "text",
+            "instructions": "Contributions only. e.g. Theme reviewer, or Core contributor.",
+            "required": 0,
+            "wrapper": { "width": "50" }
+        },
+        {
+            "key": "field_bd324_os_contribution_url",
+            "label": "Team or release page",
+            "name": "contribution_url",
+            "type": "url",
+            "instructions": "Contributions only. The make.wordpress.org team, or the release credits page.",
+            "required": 0,
+            "wrapper": { "width": "50" }
+        },
+        {
+            "key": "field_bd324_os_reviews",
+            "label": "Reviews",
+            "name": "reviews",
+            "type": "repeater",
+            "instructions": "Theme Review Team only. One row per theme reviewed. The number of rows is the count shown on the site. themes.trac blocks automated requests, so this is kept by hand.",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add review",
+            "min": 0,
+            "max": 0,
+            "sub_fields": [
+                {
+                    "key": "field_bd324_os_review_theme",
+                    "label": "Theme",
+                    "name": "theme",
+                    "type": "text",
+                    "required": 1,
+                    "parent_repeater": "field_bd324_os_reviews"
+                },
+                {
+                    "key": "field_bd324_os_review_ticket",
+                    "label": "Ticket URL",
+                    "name": "ticket_url",
+                    "type": "url",
+                    "required": 0,
+                    "parent_repeater": "field_bd324_os_reviews"
+                },
+                {
+                    "key": "field_bd324_os_review_date",
+                    "label": "Reviewed",
+                    "name": "reviewed_on",
+                    "type": "date_picker",
+                    "required": 0,
+                    "display_format": "j F Y",
+                    "return_format": "Ymd",
+                    "first_day": 1,
+                    "parent_repeater": "field_bd324_os_reviews"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "bd324_open_source"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [ "discussion", "comments", "trackbacks" ],
+    "active": true,
+    "description": "Bain Design: open source entry (theme, plugin or contribution). Title, content, excerpt and featured image are native; everything wordpress.org knows is fetched live.",
+    "modified": 1795737600
+}
