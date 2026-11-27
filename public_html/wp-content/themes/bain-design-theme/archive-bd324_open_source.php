@@ -29,9 +29,9 @@ if ( ! empty( $totals['plugins'] ) ) {
 if ( ! empty( $totals['downloads'] ) ) {
 	$figures[] = array( number_format_i18n( $totals['downloads'] ), __( 'downloads', 'bain-design-theme' ) );
 }
-if ( ! empty( $totals['active_installs'] ) ) {
-	$figures[] = array( number_format_i18n( $totals['active_installs'] ) . '+', __( 'active installs', 'bain-design-theme' ) );
-}
+// Active installs are left out of the strip for now (Mark, 2026-11-27): the
+// total is too small to help. $totals['active_installs'] is still computed,
+// so it can come back as one more entry here.
 if ( ! empty( $totals['reviews'] ) ) {
 	$figures[] = array( number_format_i18n( $totals['reviews'] ), _n( 'theme reviewed', 'themes reviewed', $totals['reviews'], 'bain-design-theme' ) );
 }
