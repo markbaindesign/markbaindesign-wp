@@ -31,11 +31,9 @@ function bain_os_figures( $wporg, $context = 'panel' ) {
 	if ( $wporg['downloaded'] > 0 ) {
 		$rows['downloads'] = number_format_i18n( $wporg['downloaded'] );
 	}
-	// wordpress.org reports installs in bands (10, 100, 1000…) and shows them as "10+".
-	// Left off index cards for now (Mark, 2026-11-27), as with the figures strip.
-	if ( 'card' !== $context && $wporg['active_installs'] > 0 ) {
-		$rows['active installs'] = number_format_i18n( $wporg['active_installs'] ) . '+';
-	}
+	// Active installs are not shown anywhere for now (Mark, 2026-11-27): the
+	// numbers are too small to help. $wporg['active_installs'] is still fetched;
+	// wordpress.org reports it in bands (10, 100, 1000…), shown as "10+".
 	if ( $wporg['num_ratings'] > 0 ) {
 		$rows['rating'] = sprintf(
 			/* translators: 1: rating out of 5, 2: number of ratings. */
