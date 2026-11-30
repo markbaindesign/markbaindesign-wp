@@ -252,7 +252,7 @@ command rather than a remembered incantation.
 ASANA_PROJECT_GID: 1215368887959233
 ASANA_TASK_PREFIX: BD
 ASANA_PROJECT_NAME: Bain Website
-DROPBOX_FOLDER: /media/data/Dropbox/Work/Projects/internal/my-website
+DROPBOX_FOLDER: /media/data/Dropbox/Work/internal/my-website
 
 ## Studio PM
 
