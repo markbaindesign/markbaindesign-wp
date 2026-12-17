@@ -13,7 +13,14 @@ not linked below.
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-17
+
 ### Added
+
+- Open source section at `/open-source/`: a post type for themes, plugins and
+  contributions, an index, a page for each entry and structured data. Version,
+  downloads and requirements come live from wordpress.org, cached for 12 hours,
+  with the last good copy served through an outage (BD-206, BD-207).
 
 - Themes gallery at `/open-source/themes/`: every published theme entry, shown
   large, with its download and live demo. `/open-source/` now shows the first
@@ -46,6 +53,8 @@ not linked below.
 - The empty search result now carries a `[0 results]` bracket, the search form
   prefilled with the term, and links to case studies, services, clients and
   nice words, so the page is a route rather than a dead end (BD-180).
+
+- A cat runner mini-game on the 404 page (BD-068).
 
 ### Changed
 
@@ -388,7 +397,8 @@ Font update.
 
 First commit. Custom theme built on Underscores with Grunt build pipeline. Sass compilation, image optimisation, JS concat.
 
-[Unreleased]: https://github.com/markbaindesign/markbaindesign-wp/compare/3.2.0...HEAD
+[Unreleased]: https://github.com/markbaindesign/markbaindesign-wp/compare/3.3.0...HEAD
+[3.3.0]: https://github.com/markbaindesign/markbaindesign-wp/compare/3.2.0...3.3.0
 [3.2.0]: https://github.com/markbaindesign/markbaindesign-wp/compare/3.1.0...3.2.0
 [3.1.0]: https://github.com/markbaindesign/markbaindesign-wp/compare/3.0.0...3.1.0
 [3.0.0]: https://github.com/markbaindesign/markbaindesign-wp/compare/2.6.4...3.0.0
