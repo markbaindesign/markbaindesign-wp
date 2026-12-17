@@ -6,7 +6,7 @@
 /* Layer order. `base` is base.css's layer and comes first so component
    styles here win over its element styles — see the note at the top of
    base.css. */
-@layer base, layout, header, footer, hero, sections, about, contact, services, about-page, archive, single, testimonials, tools-timeline, error404, styleguide, prose, wp;
+@layer base, layout, header, footer, hero, sections, about, contact, services, about-page, archive, single, testimonials, tools-timeline, open-source, error404, styleguide, prose, wp;
 
 /* ----- Dropdown visibility — unlayered to beat @layer header specificity ----- */
 .nav-dropdown { display: none; }
@@ -189,7 +189,12 @@
     cursor: pointer;
   }
 
-  @media (max-width: 640px) {
+  /* 1000px, not 640px: the brand, the full nav and the search form only sit
+     on one line from 1000px up. Below that the header wrapped to two and
+     three lines, and under about 720px the nav overflowed the page and every
+     template scrolled sideways. The [menu] toggle now takes over before any
+     of that starts. */
+  @media (max-width: 1000px) {
     .site-header__nav { display: none; }
     .site-header__nav.is-open {
       display: flex;
@@ -282,6 +287,10 @@
     display: flex;
     align-items: center;
     gap: 14px;
+    /* Five links and their separators measured 293px, wider than the column
+       on a 320px screen, and held on one line they pushed every page
+       sideways. */
+    flex-wrap: wrap;
   }
 
   .site-footer__nav a {
@@ -579,7 +588,9 @@
   /* Case study grid */
   .case-study-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    /* min(300px, 100%), not a bare 300px: on a 320px screen the column is
+       narrower than the track's own minimum, so the cards ran off the page. */
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
     gap: var(--space-5);
   }
 
@@ -723,7 +734,9 @@
   .contact-hero__title {
     font-family: var(--font-mono);
     font-weight: 700;
-    font-size: 96px;
+    /* Held at a flat 96px the title measured 705px, so it ran past the page
+       edge from 760px down to the 640px breakpoint that already shrinks it. */
+    font-size: clamp(40px, 11vw, 96px);
     letter-spacing: -0.035em;
     line-height: 1;
     margin: var(--space-5) 0 var(--space-6);
@@ -1627,7 +1640,8 @@
 
   .services-sidebar {
     position: sticky;
-    top: var(--space-6);
+    /* Clear the sticky site header, or the sidebar scrolls under it. */
+    top: calc(var(--header-h) + var(--admin-bar-h) + var(--space-6));
     border-right: 1px solid var(--rule-soft);
     padding-right: var(--space-5);
   }
@@ -1838,6 +1852,15 @@
       flex-shrink: 0;
       align-self: flex-start;
     }
+    /* A flex item's minimum size is its content's, so beside the thumb the
+       text column refused to go narrower than its longest title and pushed
+       the card past the page edge on anything under about 440px. */
+    .case-study-archive .case-study-card__body {
+      min-width: 0;
+    }
+    .case-study-archive .case-study-card__title {
+      overflow-wrap: anywhere;
+    }
   }
 
   /* ASCII corner ticks */
@@ -1973,22 +1996,45 @@
     .search-result:hover & { color: var(--clay); }
   }
 
-  /* Search empty state */
+  /* Search empty state. Left-aligned, like every other page on the site:
+     base.css sets headings to text-align: left outside any layer, so the
+     old centred block left its heading hanging on the left while the
+     sentence under it sat in the middle of the page. */
   .search-empty {
-    padding: var(--space-8) var(--gutter);
-    text-align: center;
+    padding: var(--space-8) 0 var(--space-9);
+    max-width: 60ch;
   }
 
-  .search-empty h2 {
-    font-size: var(--type-24);
-    margin-bottom: var(--space-3);
+  .search-empty__title {
+    font-size: var(--type-32);
+    margin: var(--space-2) 0 var(--space-4);
   }
 
-  .search-empty p {
-    font-size: var(--type-16);
+  .search-empty__lead {
+    font-size: var(--type-18);
     color: var(--graphite);
-    max-width: 50ch;
-    margin: 0 auto;
+    margin: 0 0 var(--space-6);
+  }
+
+  .search-empty__lead em {
+    font-family: var(--font-mono);
+    font-style: normal;
+    color: var(--ink);
+  }
+
+  .search-empty__form {
+    margin-bottom: var(--space-7);
+  }
+
+  .search-empty__routes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+    font-family: var(--font-mono);
+    font-size: var(--type-14);
   }
 
   /* Search pagination */
@@ -2084,6 +2130,172 @@
     .search-form__input {
       min-width: 160px;
       flex: 1;
+    }
+  }
+
+  /* ----- Clients archive — directory index ---------------------------- */
+
+  .client-index__group + .client-index__group {
+    margin-top: var(--space-7);
+  }
+
+  /* The initial sits in the margin beside its rows rather than above them,
+     so the names keep one unbroken left edge down the whole index. */
+  .client-index__group {
+    display: grid;
+    /* minmax(0, 1fr), not 1fr: a bare 1fr is minmax(auto, 1fr) and refuses to
+       shrink below its content, so a long industry list pushed the rows past
+       the viewport. */
+    grid-template-columns: 3ch minmax(0, 1fr);
+    column-gap: var(--space-5);
+    align-items: start;
+  }
+
+  /* Not sticky. .site-header is sticky at top: 0 with z-index 10 and stands
+     68px tall, so a letter stuck at any offset small enough to look attached
+     to its group scrolled underneath it and vanished. The groups run two to
+     five rows, so there is little to keep in view anyway. */
+  .client-index__letter {
+    font-size: var(--type-20);
+    color: var(--clay);
+    margin: 0;
+    /* Matches .client-index__row's top padding so the initial sits on the
+       same line as the first name beside it. */
+    padding-top: var(--space-3);
+  }
+
+  .client-index__rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .client-index__item + .client-index__item {
+    border-top: 1px solid var(--rule-soft);
+  }
+
+  .client-index__row {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-2);
+    text-decoration: none;
+    color: var(--ink);
+    transition: background var(--dur-1) var(--ease-1);
+
+    &:hover,
+    &:focus-visible {
+      background: var(--hover-bg);
+      text-decoration: none;
+    }
+  }
+
+  .client-index__name {
+    font-size: var(--type-18);
+    font-weight: 600;
+    /* The leader does the stretching; the name must be free to wrap on a
+       narrow column instead of forcing the row wider than the page. */
+    min-width: 0;
+  }
+
+  .client-index__row:hover .client-index__name,
+  .client-index__row:focus-visible .client-index__name {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Leader dots. flex-grow eats the slack between the name and the metadata,
+     so the two edges line up however long the name is. */
+  .client-index__leader {
+    flex: 1 1 var(--space-7);
+    min-width: var(--space-5);
+    border-bottom: 1px dotted var(--pencil);
+    transform: translateY(-0.3em);
+  }
+
+  .client-index__industry,
+  .client-index__work {
+    font-family: var(--font-mono);
+    font-size: var(--type-13);
+    color: var(--pencil);
+    white-space: nowrap;
+  }
+
+  .client-index__work {
+    color: var(--graphite);
+    min-width: 14ch;
+    text-align: right;
+  }
+
+  .client-index__work--none {
+    color: var(--pencil);
+  }
+
+  .client-index__arrow {
+    font-family: var(--font-mono);
+    font-size: var(--type-14);
+    color: var(--clay);
+    opacity: 0;
+    transition: opacity var(--dur-1) var(--ease-1), transform var(--dur-2) var(--ease-1);
+  }
+
+  .client-index__row:hover .client-index__arrow,
+  .client-index__row:focus-visible .client-index__arrow {
+    opacity: 1;
+    transform: translateX(var(--space-1));
+  }
+
+  /* 1000px matches the width at which the site header stops fitting on one
+     line, so the whole page changes shape at one point rather than two.
+     Between 760px and 1000px the row still used leader dots, which left
+     long names wrapping onto two lines beside a four-dot stub. */
+  @media (max-width: 1000px) {
+    /* Letter above its rows, and the metadata under the name: at this width
+       there is no slack left for a leader to fill. */
+    .client-index__group {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-2);
+    }
+    .client-index__letter {
+      padding-top: 0;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+    /* Explicit areas rather than a wrapping flex row: left to wrap, the arrow
+       was pushed onto a third line of its own whenever the industry list and
+       the case-study count filled the second. Name on top, metadata beneath,
+       arrow held at the right across both. */
+    .client-index__row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) max-content max-content;
+      grid-template-areas:
+        "name     name  arrow"
+        "industry work  arrow";
+      align-items: baseline;
+      gap: var(--space-1) var(--space-3);
+    }
+    .client-index__name {
+      grid-area: name;
+      /* Some client names are single unbroken strings longer than the column */
+      overflow-wrap: anywhere;
+    }
+    .client-index__leader {
+      display: none;
+    }
+    /* Multi-industry clients list three or four terms; held on one line they
+       set the row's width and overflow the page. */
+    .client-index__industry {
+      grid-area: industry;
+      white-space: normal;
+    }
+    .client-index__work {
+      grid-area: work;
+      min-width: 0;
+      text-align: left;
+    }
+    .client-index__arrow {
+      grid-area: arrow;
+      align-self: center;
+      opacity: 1;
     }
   }
 }
@@ -2188,7 +2400,8 @@
     margin-bottom: 80px;
     &:last-child { margin-bottom: 96px; }
   }
-  .bain-project__rail { position: sticky; top: 32px; align-self: start; }
+  /* Offset by the sticky site header's height, or the rail passes under it. */
+  .bain-project__rail { position: sticky; top: calc(var(--header-h) + var(--admin-bar-h) + 32px); align-self: start; }
   .bain-project__rail-num { font-family: var(--font-mono); font-size: 13px; color: var(--pencil); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
   .bain-project__rail-label { font-size: 32px; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
 
@@ -2292,7 +2505,12 @@
   }
   .bain-project__related-title { font-size: 22px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
   .bain-project__related-link { margin-top: auto; font-family: var(--font-mono); font-size: 13px; color: var(--link); text-decoration: underline; }
-  .bain-project__related-cta { margin-top: 12px; font-family: var(--font-mono); font-size: 13px; color: var(--clay); }
+  /* The wrapper exists only to group the heading and the CTA in the markup.
+     Dissolving it makes both direct flex children of the card, so the CTA can
+     sit on the card's bottom edge where the sibling cards put "view
+     project" instead of floating under the heading. */
+  .bain-project__related-card--all > div { display: contents; }
+  .bain-project__related-cta { margin-top: auto; font-family: var(--font-mono); font-size: 13px; color: var(--clay); }
 
   /* Pager */
   .bain-project__pager { padding: 32px var(--gutter); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
@@ -2341,8 +2559,45 @@
   }
 }
 
+/* Contact Form 7 response message — unlayered, because the plugin's own
+   stylesheet is unlayered and any layered rule loses to it whatever its
+   specificity. The theme's own styling was layered and so never reached the
+   message at all, leaving the plugin's default borders: a yellow box on a
+   validation error locally, and the empty blue one in the QA shot.
+   The body prefix is there to outrank the plugin's own equally specific
+   selectors without depending on which stylesheet loads last. Local runs
+   CF7 3.8.1 and production 6.2.4.1, which put the state on the form rather
+   than the output, so both sets of class names are covered. */
+body .wpcf7 form .wpcf7-response-output {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--type-14);
+  color: var(--ink);
+  border: 2px solid var(--pencil);
+}
+/* An output with no message is not a message. */
+body .wpcf7 form .wpcf7-response-output:empty { display: none; }
+body .wpcf7 form.sent .wpcf7-response-output { border-color: var(--phosphor); }
+body .wpcf7 form.invalid .wpcf7-response-output,
+body .wpcf7 form.unaccepted .wpcf7-response-output,
+body .wpcf7 form.payment-required .wpcf7-response-output { border-color: var(--pencil); }
+body .wpcf7 form.failed .wpcf7-response-output,
+body .wpcf7 form.aborted .wpcf7-response-output,
+body .wpcf7 form.spam .wpcf7-response-output { border-color: var(--clay); }
+/* CF7 3.8.1, which is what local still runs, puts the state on the output. */
+body .wpcf7 form .wpcf7-mail-sent-ok { border-color: var(--phosphor); }
+body .wpcf7 form .wpcf7-validation-errors { border-color: var(--pencil); }
+body .wpcf7 form .wpcf7-mail-sent-ng,
+body .wpcf7 form .wpcf7-spam-blocked { border-color: var(--clay); }
+
 /* Related card — unlayered to beat base.css a { color: var(--link) } */
 .bain-project__related-card { color: var(--ink); }
+/* The last card in the row is ink-filled, so it needs its paper text colour
+   at this same unlayered level. Stating it only in @layer single lost to the
+   rule above and rendered "See all work" as ink on ink — the heading was
+   invisible and the card read as a bare "cat case-studies.md" strip. */
+.bain-project__related-card--all { color: var(--paper); }
 
 /* About portrait — unlayered to beat base.css img { height: auto } */
 .about-letter__portrait-img { height: 100%; }
@@ -2378,11 +2633,17 @@
     padding: 80px var(--gutter) 64px;
     border-bottom: 1px solid var(--rule);
   }
+  /* Single column by default. The 240px logo track used to be unconditional,
+     so all but the two clients that actually have a featured image lost a
+     quarter of the hero to an empty column and had their title wrapping early
+     against nothing. */
   .bain-client__hero-grid {
     display: grid;
-    grid-template-columns: 1fr 240px;
     gap: 64px;
     align-items: start;
+  }
+  .bain-client__hero-grid--with-logo {
+    grid-template-columns: minmax(0, 1fr) 240px;
   }
   .bain-client__title {
     font-size: clamp(40px, 6vw, 72px);
@@ -2390,6 +2651,9 @@
     letter-spacing: -0.03em;
     line-height: 1.05;
     margin: 16px 0 24px;
+    /* Client names such as IsolarXWorks are single unbroken strings wider
+       than a small phone's column, and ran past the page edge at 320px. */
+    overflow-wrap: anywhere;
   }
   .bain-client__title-dot { color: var(--clay); }
   .bain-client__tagline {
@@ -2424,6 +2688,45 @@
     object-fit: contain;
   }
 
+  /* ---- No write-up -------------------------------------------- */
+
+  /* 31 of the 52 published clients hold nothing but a name and an industry
+     term. Without this the page put its hero straight on top of its own pager,
+     with two empty ASCII rules stacked between them and nothing to read. */
+  .bain-client__blank {
+    padding: 96px var(--gutter);
+  }
+  .bain-client__blank-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    align-items: flex-start;
+  }
+  .bain-client__blank-note {
+    font-size: var(--type-20);
+    color: var(--graphite);
+    /* The sentence runs to about 50 characters for a short client name, so a
+       48ch measure broke it one word from the end. */
+    max-width: 62ch;
+    line-height: var(--leading-snug);
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .bain-client__blank-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+  }
+  .bain-client__blank-link {
+    font-family: var(--font-mono);
+    font-size: var(--type-13);
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover { color: var(--link-hover); }
+  }
+
   /* ---- Section heads ------------------------------------------- */
   .bain-client__inline-head {
     display: flex;
@@ -2444,6 +2747,11 @@
   .bain-client__project-card {
     background: var(--paper-pure);
     border: 1px solid var(--rule);
+    /* The card is an anchor and declared no colour, so its title and excerpt
+       inherited base.css's a { color: var(--link) } and rendered in link blue.
+       __project-link keeps its own blue, the same split as the related cards
+       on a case study. */
+    color: var(--ink);
     display: flex;
     flex-direction: column;
     transition: border-color var(--dur-2) var(--ease-1), box-shadow var(--dur-2) var(--ease-1);
@@ -2526,7 +2834,10 @@
 
   /* ---- Responsive ---------------------------------------------- */
   @media (max-width: 1080px) {
-    .bain-client__hero-grid { grid-template-columns: 1fr; gap: 32px; }
+    /* Names the modifier too. It only beats the modifier here by being later in
+       the file, and both carry one class, so relying on that is fragile. */
+    .bain-client__hero-grid,
+    .bain-client__hero-grid--with-logo { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     .bain-client__logo-wrap { justify-content: flex-start; order: -1; }
     .bain-client__logo { max-width: 160px; }
   }
@@ -2536,6 +2847,7 @@
     .bain-client__projects { padding-top: 64px; }
     .bain-client__testimonials { padding-top: 64px; }
     .bain-client__body { padding-top: 64px; }
+    .bain-client__blank { padding-top: 64px; padding-bottom: 64px; }
     .bain-client__projects-grid { grid-template-columns: 1fr; }
     .bain-client__inline-label { font-size: 24px; }
     .bain-client__quote { padding-left: 20px; }
@@ -2834,6 +3146,10 @@
     overflow-wrap: break-word;
   }
   .nw-card--long .nw-card__quote { font-size: 22px; }
+  /* One and a half times the base 18px, set per testimonial by the
+     "Show large on the archive" toggle. Declared after --long so a card that
+     is both takes the larger size. */
+  .nw-card--large .nw-card__quote { font-size: 27px; }
   .nw-card--pinned .nw-card__quote { color: var(--paper); }
   .nw-card__quote-mark { color: var(--clay); }
   .nw-card__attribution {
@@ -3019,6 +3335,9 @@
   .nw-pullquote__blockquote {
     margin: 0;
     font-family: var(--font-mono);
+    /* People quote URLs. At 28px mono one of them measured 578px inside a
+       327px column and pushed the whole page sideways on a phone. */
+    overflow-wrap: anywhere;
     font-size: clamp(22px, 2.8vw, 36px);
     line-height: 1.45;
     font-style: normal;
@@ -3496,9 +3815,16 @@
   .e404-cat--gala .e404-frame { color: var(--clay); }
   .e404-cat--sal  .e404-frame { color: var(--graphite); }
 
+  /* An h1 since BD-203, so it has to undo base.css's heading styles: that
+     rule sets 700 and text-align: left on every h1, and the page is centred
+     and unbold. @layer error404 is declared after @layer base, so these win
+     on layer order rather than specificity. */
   .e404-msg {
     font-family: var(--font-mono);
     font-size: var(--type-16);
+    font-weight: 400;
+    letter-spacing: normal;
+    text-align: center;
     color: var(--pencil);
     line-height: var(--leading-loose);
     margin: 0;
@@ -3522,6 +3848,38 @@
     transition: border-color var(--dur-2);
   }
   .e404-nav a:hover { border-color: var(--link); }
+
+  /* Cat runner (BD-068). Without JavaScript the static cats stay; once
+     cat-runner.js starts it adds .is-game and the canvas takes their place. */
+  .e404-game {
+    /* The stage shrink-wraps the 404 numeral, so size off the viewport. */
+    width: min(760px, 100vw - 2 * var(--gutter));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .e404-game__canvas,
+  .e404-game__hint { display: none; }
+
+  .e404-game.is-game .e404-cats { display: none; }
+  .e404-game.is-game .e404-game__canvas {
+    display: block;
+    max-width: 100%;
+    cursor: pointer;
+    touch-action: none;
+    border-radius: 2px;
+  }
+  .e404-game.is-game .e404-game__hint {
+    display: block;
+    margin: 0;
+    font-size: var(--type-13);
+    color: var(--graphite);
+  }
+  .e404-game__canvas:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 4px;
+  }
 
   @media (max-width: 480px) {
     .e404-cats { gap: var(--space-5); }
@@ -3741,5 +4099,428 @@
   .bain-body-copy > :first-child,
   .entry-content  > :first-child {
     margin-top: 0;
+  }
+}
+
+/* ----- Open source (bd324_open_source) --------------------------------
+   Index, and the theme / plugin / contribution singles. Templates in
+   templates/open-source/, render helpers in inc/open-source.php. */
+@layer open-source {
+
+  /* Not otherwise loaded by the theme; the card's download link uses it. */
+  .screen-reader-text {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* --- Index ------------------------------------------------------- */
+  /* graphite, not the header's pencil: pencil on paper fails AA contrast. */
+  .os-intro { max-width: 62ch; color: var(--graphite); }
+  .os-intro > p { margin: 0 0 var(--space-3); }
+  .os-intro > p:last-child { margin-bottom: 0; }
+
+  .os-figures {
+    padding: var(--space-6) var(--gutter);
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper-pure);
+  }
+  .os-figures .bain-wrap { padding: 0; }
+  .os-figures__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+    gap: var(--space-5);
+    margin: 0;
+  }
+  .os-figures__item {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-1);
+    border-left: 2px solid var(--clay);
+    padding-left: var(--space-3);
+  }
+  .os-figures__value {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: var(--type-44);
+    line-height: 1;
+    letter-spacing: var(--tracking-tight);
+    color: var(--ink);
+  }
+  .os-figures__label {
+    font-family: var(--font-mono);
+    font-size: var(--type-13);
+    color: var(--graphite);
+    text-transform: lowercase;
+  }
+  .os-figures__source,
+  .os-spec__source {
+    margin: var(--space-4) 0 0;
+    font-family: var(--font-mono);
+    font-size: var(--type-12);
+    color: var(--graphite);
+  }
+  .os-figures__source::before,
+  .os-spec__source::before {
+    content: "● ";
+    color: var(--phosphor);
+  }
+
+  .os-section { padding: var(--space-8) var(--gutter) 0; }
+  .os-section .bain-wrap { padding: 0; }
+  .os-section__head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+  }
+  .os-section__num {
+    font-family: var(--font-mono);
+    font-size: var(--type-13);
+    color: var(--graphite);
+    letter-spacing: 0.08em;
+  }
+  .os-section__label {
+    font-size: var(--type-32);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+
+  .os-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: var(--space-5);
+  }
+
+  /* The themes gallery: two large screenshots across, one on a phone. */
+  .os-grid--gallery {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+    gap: var(--space-6);
+  }
+  .os-grid--gallery .os-card__title { font-size: var(--type-32); }
+  .os-group__all {
+    margin: var(--space-5) 0 0;
+    font-family: var(--font-mono);
+    font-size: var(--type-14);
+  }
+
+  /* Card: the title link is stretched over the whole card, so the card
+     clicks through to the entry; the download link sits above it. */
+  .os-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper-pure);
+    border: 1px solid var(--rule);
+    transition: border-color var(--dur-2) var(--ease-1), box-shadow var(--dur-2) var(--ease-1);
+  }
+  .os-card:hover,
+  .os-card:focus-within {
+    border-color: var(--ink);
+    box-shadow: var(--shadow-press);
+  }
+  .os-card__media {
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper-deep);
+    overflow: hidden;
+  }
+  .os-card__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: top;
+  }
+  .os-card__img--banner { aspect-ratio: 1544 / 500; }
+  .os-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    flex: 1;
+  }
+  .os-card__title {
+    font-size: var(--type-24);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .os-card__link {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .os-card__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .os-card__link:focus-visible { outline: none; }
+  .os-card:has(.os-card__link:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .os-card__excerpt {
+    margin: 0;
+    color: var(--graphite);
+    font-size: var(--type-16);
+  }
+  .os-card__figures {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--type-13);
+    color: var(--ink);
+  }
+  .os-card__figures .meta-bracket { font-size: var(--type-12); color: var(--graphite); }
+  .os-card__status { margin: 0; }
+  .os-card__actions {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px dashed var(--rule);
+    font-family: var(--font-mono);
+    font-size: var(--type-13);
+  }
+  .os-card__download {
+    position: relative;
+    z-index: 1;
+    color: var(--clay-deep);
+    font-weight: 500;
+  }
+  .os-card__more { color: var(--graphite); margin-left: auto; }
+
+  /* --- Single: hero ------------------------------------------------ */
+  .os-hero {
+    padding: var(--space-8) var(--gutter) var(--space-6);
+  }
+  .os-hero .bain-wrap { padding: 0; }
+  .os-hero__title {
+    font-size: clamp(40px, 7vw, var(--type-96));
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: var(--space-3) 0 0;
+  }
+  .os-hero__dot { color: var(--clay); }
+  .os-hero__tagline {
+    max-width: 52ch;
+    margin: var(--space-4) 0 0;
+    font-size: var(--type-20);
+    color: var(--graphite);
+  }
+
+  /* --- Single: screenshot + spec panel ----------------------------- */
+  .os-showcase {
+    padding: 0 var(--gutter) var(--space-6);
+    border-bottom: 1px solid var(--rule);
+  }
+  .os-showcase .bain-wrap { padding: 0; }
+  .os-showcase__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+  .os-showcase__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    box-shadow: var(--shadow-press-2);
+  }
+  .os-showcase__side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    position: sticky;
+    top: calc(var(--header-h) + var(--admin-bar-h, 0px) + var(--space-4));
+  }
+  .os-showcase__icon {
+    width: 64px;
+    height: 64px;
+    border: 1px solid var(--rule);
+  }
+
+  /* The spec panel reads like a printed spec sheet. */
+  .os-spec {
+    border: 2px solid var(--ink);
+    background: var(--paper-pure);
+    padding: var(--space-4) var(--space-5);
+    font-family: var(--font-mono);
+  }
+  .os-spec__list { margin: 0; }
+  .os-spec__row {
+    display: grid;
+    grid-template-columns: minmax(0, 17ch) minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+    border-bottom: 1px dotted var(--rule);
+  }
+  .os-spec__row:last-child { border-bottom: 0; }
+  .os-spec__label .meta-bracket { font-size: var(--type-12); color: var(--graphite); }
+  .os-spec__value {
+    margin: 0;
+    font-size: var(--type-14);
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .os-spec__status {
+    margin: 0 0 var(--space-3);
+    font-size: var(--type-14);
+    line-height: var(--leading-normal);
+    color: var(--ink);
+  }
+  .os-spec__status .meta-bracket { display: block; margin-bottom: var(--space-2); color: var(--clay-deep); }
+  .os-spec__ticket { font-size: var(--type-14); }
+
+  .os-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .os-showcase__side .os-actions { flex-direction: column; align-items: stretch; }
+  .os-showcase__side .os-actions .bain-btn { justify-content: center; }
+
+  /* --- Single: sections -------------------------------------------- */
+  /* .entry-content (layer single) centres itself with padding; the story
+     sits flush under its section heading instead. */
+  .os-story { max-width: 68ch; margin: 0; padding: 0; }
+
+  .os-variations {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: var(--space-5);
+  }
+  .os-variations__figure { margin: 0; }
+  .os-variations__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+  }
+  .os-variations__caption { margin-top: var(--space-2); }
+
+  .os-changelog {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 68ch;
+  }
+  .os-changelog__release {
+    display: grid;
+    grid-template-columns: 10ch minmax(0, 1fr);
+    gap: var(--space-4);
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--rule);
+  }
+  .os-changelog__version {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--type-16);
+    color: var(--ink);
+  }
+  .os-changelog__notes ul { margin: 0; padding-left: 1.2em; }
+  .os-changelog__notes li { margin-bottom: var(--space-1); }
+  .os-changelog__all {
+    display: inline-block;
+    margin-top: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--type-14);
+  }
+
+  .os-reviews {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 68ch;
+    font-family: var(--font-mono);
+    font-size: var(--type-14);
+  }
+  .os-reviews__item {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-3) 0;
+    border-top: 1px dotted var(--rule);
+  }
+  .os-reviews__date { color: var(--graphite); white-space: nowrap; }
+
+  .os-case {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-width: 480px;
+    padding: var(--space-5);
+    background: var(--paper-pure);
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color var(--dur-2) var(--ease-1), box-shadow var(--dur-2) var(--ease-1);
+  }
+  .os-case:hover { border-color: var(--ink); box-shadow: var(--shadow-press); text-decoration: none; }
+  .os-case__title { font-size: var(--type-24); font-weight: 700; }
+  .os-case__link { font-family: var(--font-mono); font-size: var(--type-13); color: var(--graphite); }
+
+  /* --- CTA --------------------------------------------------------- */
+  .os-cta {
+    margin-top: var(--space-9);
+    padding: var(--space-8) var(--gutter);
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .os-cta .bain-wrap { padding: 0; }
+  .os-cta__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+  .os-cta__title { color: var(--paper); font-size: var(--type-44); margin: 0; letter-spacing: -0.02em; }
+  .os-cta__text { max-width: 60ch; margin: 0; color: var(--paper); }
+  .os-cta__text a { color: var(--paper); text-decoration: underline; }
+  .os-cta .bain-btn { background: var(--clay); border-color: var(--clay); color: var(--ink); }
+  .os-cta .bain-btn:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); box-shadow: 2px 2px 0 var(--clay); }
+  .os-cta .bain-btn:focus-visible { outline-color: var(--paper); }
+
+  @media (max-width: 900px) {
+    .os-showcase__grid { grid-template-columns: 1fr; }
+    .os-showcase__side { position: static; }
+    .os-changelog__release { grid-template-columns: 1fr; gap: var(--space-2); }
+  }
+}
+
+/* ----- Reduced motion ------------------------------------------------
+   Unlayered and !important on purpose: this has to beat every transition
+   and animation in every layer above, and a blanket override is the whole
+   point. Honours prefers-reduced-motion across the theme (WCAG 2.2.2,
+   BD-204). The pet script makes its own check and parks the cats rather
+   than walking them; .is-still stops their sprite cycling too. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .bain-pet.is-still .bain-pet__sprite {
+    animation: none !important;
   }
 }

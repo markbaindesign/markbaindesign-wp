@@ -13,6 +13,12 @@ if ( function_exists( 'bd_get_foobot_device_uuid' ) ) {
 		}
 	}
 }
+
+// The plugin's own entry once it is published, the old page until then.
+$bd_climate_url = function_exists( 'bd324_get_open_source_url' ) ? bd324_get_open_source_url( 'air-quality-data-from-foobot' ) : '';
+if ( ! $bd_climate_url ) {
+	$bd_climate_url = home_url( '/work/wordpress-plugin-development/open-source-contributions/' );
+}
 ?>
 </main><!-- #main -->
 
@@ -26,7 +32,7 @@ if ( function_exists( 'bd_get_foobot_device_uuid' ) ) {
 
 	<?php if ( $bd_climate ) : ?>
 	<div class="site-footer__climate" aria-label="<?php esc_attr_e( 'Studio environment', 'bain-design-theme' ); ?>">
-		<span class="site-footer__climate-label"><a href="<?php echo esc_url( home_url( '/work/wordpress-plugin-development/open-source-contributions/' ) ); ?>" data-tip="powered by my open-source plugin — click to view">Studio environment</a> <span class="tip-q" data-tip="live reading from the studio's air quality sensor">?</span></span>
+		<span class="site-footer__climate-label"><a href="<?php echo esc_url( $bd_climate_url ); ?>" data-tip="powered by my open-source plugin — click to view">Studio environment</a> <span class="tip-q" data-tip="live reading from the studio's air quality sensor">?</span></span>
 		<span class="site-footer__climate-item">
 			<svg class="site-footer__climate-icon" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M9 2.5a1 1 0 0 0-2 0v6.55a2.5 2.5 0 1 0 2 0V2.5Z" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="8" cy="11.5" r="1.1" fill="currentColor"/></svg>
 			<?php echo esc_html( number_format( $bd_climate['datapointTmp'], 1 ) . '°' . $bd_climate['unitTmp'] ); ?>

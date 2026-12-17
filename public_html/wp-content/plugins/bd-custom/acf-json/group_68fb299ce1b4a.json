@@ -3,6 +3,26 @@
     "title": "Testimonials",
     "fields": [
         {
+            "key": "field_bain_nw_display_large",
+            "label": "Show large on the archive",
+            "name": "display_large",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Short quotes carry a card on their own. This sets the excerpt one and a half times bigger, on the Nice Words archive only.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
             "key": "field_690097a0a4ba7",
             "label": "Role",
             "name": "testimonial_role",
@@ -109,5 +129,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-   "modified": 1718217600
+    "modified": 1718217600
 }

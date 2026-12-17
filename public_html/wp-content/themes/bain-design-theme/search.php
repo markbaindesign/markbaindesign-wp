@@ -68,8 +68,22 @@ $result_count = (int) $GLOBALS['wp_query']->found_posts;
 	<?php else : ?>
 
 		<div class="search-empty">
-			<h2><?php _e( 'No results found', 'bain-design-theme' ); ?></h2>
-			<p><?php printf( __( 'Sorry, but nothing matched your search term "%s". Please try again with different keywords.', 'bain-design-theme' ), esc_html( $search_query ) ); ?></p>
+			<?php bain_meta_bracket( '0 results' ); ?>
+			<h2 class="search-empty__title"><?php _e( 'Nothing matched that', 'bain-design-theme' ); ?></h2>
+			<p class="search-empty__lead">
+				<?php printf( __( 'No page on the site mentions %s. Try another word, or start from one of these.', 'bain-design-theme' ), '<em>' . esc_html( $search_query ) . '</em>' ); ?>
+			</p>
+
+			<div class="search-empty__form">
+				<?php get_search_form(); ?>
+			</div>
+
+			<ul class="search-empty__routes">
+				<li><a href="<?php echo esc_url( get_post_type_archive_link( 'bd324_projects' ) ); ?>">case studies &rarr;</a></li>
+				<li><a href="<?php echo esc_url( get_post_type_archive_link( 'bd324_services' ) ); ?>">services &rarr;</a></li>
+				<li><a href="<?php echo esc_url( get_post_type_archive_link( 'bd324_clients' ) ); ?>">clients &rarr;</a></li>
+				<li><a href="<?php echo esc_url( get_post_type_archive_link( 'bd324_testimonials' ) ); ?>">nice words &rarr;</a></li>
+			</ul>
 		</div>
 
 	<?php endif; ?>

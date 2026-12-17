@@ -55,7 +55,7 @@ $tax_label = $taxonomy ? $taxonomy->labels->singular_name : '';
 						<?php echo wp_trim_words( get_the_excerpt(), 20 ); ?>
 					</p>
 					<a class="case-study-card__link" href="<?php the_permalink(); ?>">
-						view project &rarr;
+						view case study &rarr;
 					</a>
 				</div>
 			</article>

@@ -13,6 +13,183 @@ not linked below.
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-17
+
+### Added
+
+- Open source section at `/open-source/`: a post type for themes, plugins and
+  contributions, an index, a page for each entry and structured data. Version,
+  downloads and requirements come live from wordpress.org, cached for 12 hours,
+  with the last good copy served through an outage (BD-206, BD-207).
+
+- Themes gallery at `/open-source/themes/`: every published theme entry, shown
+  large, with its download and live demo. `/open-source/` now shows the first
+  three themes and links to it (BD-215).
+
+- 301 redirects from `/ink-slip/`, `/contents-may-differ/`, `/hidden-income/`
+  and the old Open Source Contributions page to their `/open-source/` pages.
+  Each starts only once its new page is published (BD-215).
+
+- Clients archive template (`archive-bd324_clients.php`). `/clients/` had no
+  template of its own and fell through to the legacy `archive.php`, which
+  rendered it as unstyled default-blue links under a "Work / Archives" heading,
+  12 at a time across five pages. It is now a directory index: all 51 clients in
+  one alphabetical list, grouped by initial, each row carrying its industries, a
+  case-study count and a link to the client profile (BD-186).
+
+- An empty state on client profiles that have no case study, testimonial or
+  description. 31 of the 52 published clients hold nothing but a name and an
+  industry term, and those pages put the hero straight on top of the pager with
+  nothing to read in between (BD-188).
+
+- Client names now link to the client profile in three places: the Client row
+  on a case study, and the "Org" row plus the `at <org>` phrase on a
+  testimonial (BD-187).
+
+- `--header-h` and `--admin-bar-h` in `tokens.css`, the sticky site header's
+  height and the WordPress admin bar's. Anything else that sticks has to clear
+  them (BD-195).
+
+- The empty search result now carries a `[0 results]` bracket, the search form
+  prefilled with the term, and links to case studies, services, clients and
+  nice words, so the page is a route rather than a dead end (BD-180).
+
+- A cat runner mini-game on the 404 page (BD-068).
+
+### Changed
+
+- Client profiles with no case study, testimonial or description are marked
+  noindex and left out of the sitemap. They stay linked from `/clients/`, and
+  become indexable as soon as they have something to read (BD-194).
+
+- Client profiles head the list of finished work "Case studies" rather than
+  "Work together", and each card links with "view case study" (BD-197).
+
+- Case study cards everywhere else now say "view case study" too, in place of
+  "view project".
+
+- `at <org>` in a testimonial's hero points at the client profile instead of
+  the related case study. The case study is still reached from the Project
+  row, the button under the quote, and the "project this is about" card
+  (BD-187).
+
+- The site header collapses to the `[menu]` toggle at 1000px rather than
+  640px. It only fits on one line from 1000px up, and the clients index now
+  switches to its stacked row at the same width rather than 760px, so the page
+  changes shape at one point instead of two (BD-198).
+
+- The empty search result is left-aligned in the content column. It centred
+  itself while `base.css` left-aligns every heading outside any layer, so the
+  heading hung on the left of a full-width box and the sentence sat in the
+  middle of the page (BD-180).
+
+- Both case study galleries take any number of images. Approach images were
+  capped at 2 and the showcase gallery at 3. The approach grid wraps onto
+  further rows, and the showcase gallery already counted the overflow on its
+  third tile and opened the rest in the lightbox (BD-189).
+- Client Location is a plain text field rather than an ACF `google_map`. The
+  map field never worked: nothing registered a Google Maps API key, so it
+  could not render or geocode, and no client has a location stored. Its only
+  use is a Location line reading city and country, which does not justify a
+  Google Cloud project with billing and a third-party script. Type it as it
+  should read ("London, UK"). `bd324_get_client_meta()` and
+  `single-bd324_clients.php` read it as a string, which also ends the meta
+  list printing "Array" for it. The short-lived API-key filter and admin
+  notice are gone (BD-191).
+- The 404 page had no heading at all. The message is an H1 now, with the
+  weight and alignment `base.css` applies to headings undone so it looks the
+  same (WCAG 1.3.1, BD-203).
+- Each case study gallery button held nothing but an image with an empty
+  `alt`, so a screen reader announced "button" and no more. They carry an
+  `aria-label` naming the screen and the total (WCAG 4.1.2, BD-201).
+- Heading levels skipped on three templates: H1 to H3 on the about page and a
+  case study, and H1, H3, H4, H3 on a testimonial. Section headings are H2 and
+  card titles H3 throughout (WCAG 1.3.1, BD-202).
+- `prefers-reduced-motion` appeared nowhere in the theme. A blanket override
+  now drops every transition and animation; the pet script parks the cats
+  asleep where they spawn rather than walking them across the viewport; and
+  the hero headline stops retyping itself, losing its caret and settling on
+  the words already in the markup (WCAG 2.2.2, BD-204).
+
+- `CLAUDE.md`'s Deployment section now describes the sparse-checkout git
+  worktree production actually pulls into, with the backup, drift check, ACF
+  import and verification steps. It documented a Grunt build and an import
+  script, none of which exist in the repo (BD-174).
+
+- `bd-custom/scripts/acf-sync.php`, which imports every JSON-sourced ACF field
+  group into the database unconditionally. ACF's Local JSON does not reliably
+  beat the database copy on a cold request, and its own modified-timestamp
+  check lives inside the JSON file and is not bumped by a hand edit. Ported
+  from the NORE project, as the dev-root `CLAUDE.md` asks (BD-174).
+
+- A "Show large on the archive" toggle per testimonial. When it is on, the
+  card's excerpt renders at 27px rather than 18px — one and a half times the
+  base — on the Nice Words archive only (BD-190).
+
+### Fixed
+
+- A project's "Related projects" chooser offered the project being edited as one
+  of its own choices. It is now excluded, and a value saved before this fix that
+  names the project itself is dropped at render, falling back to the taxonomy
+  auto-pick rather than linking a card to the page you are already on. No
+  published case study on production currently holds such a value, checked
+  across all 16 on 4 November 2026 (BD-192).
+- A case study with no related client showed "Client —" and put an em dash in
+  its eyebrow. Both are now omitted, matching how the template already skips
+  Duration and Role (BD-187).
+- The last card in a case study's Related row rendered its "See all work"
+  heading in ink on its own ink fill, leaving the card as a bare
+  "cat case-studies.md" strip beside two normal cards (BD-182).
+- Client profiles reserved a 240px column for a logo on every page, though only
+  two clients have a featured image, so the hero lost a quarter of its width to
+  an empty column and titles wrapped early against nothing (BD-188).
+- Project cards on a client profile rendered their title and excerpt in link
+  blue. The card is an anchor and declared no text colour, so it inherited
+  `a { color: var(--link) }` (BD-188).
+- Client profiles printed the industry twice, once as the hero's eyebrow and
+  again as the only row of the meta list (BD-188).
+- The site header's nav ran past the page edge between 641px and 720px, so
+  every template scrolled sideways there, and it wrapped to two and three
+  lines from 760px to 980px (BD-198).
+- The contact hero's title was held at a flat 96px and measured 705px, running
+  past the page edge from 760px down to the 640px breakpoint that already
+  shrank it (BD-198).
+- Beside its thumbnail, a case-study card's text column could not go narrower
+  than its longest title, because a flex item's minimum size is its content's,
+  so the archive scrolled sideways below about 440px (BD-198).
+- The home page's card grid used a bare 300px track minimum, wider than the
+  column on a 320px screen (BD-198).
+- A URL quoted in a testimonial measured 578px at 28px mono inside a 327px
+  column, taking the single testimonial page sideways on a phone (BD-198).
+- The footer's five links and their separators measured 293px and were held on
+  one line (BD-198).
+- A long unbroken client name ran 39px past the page edge on a 320px screen
+  (BD-188).
+- The last card in a case study's Related row held its `cat case-studies.md`
+  link under the heading rather than on the card's bottom edge, where every
+  sibling card puts "view project". The wrapper div around the two is
+  dissolved with `display: contents` (BD-182).
+- `.services-sidebar` and `.bain-project__rail` stuck at 32px while
+  `.site-header` sticks at 0 and stands 68px tall, so both scrolled underneath
+  it. Both now clear the header, and the admin bar as well when it is there
+  (BD-195).
+- The contact form's response message took the plugin's default borders — a
+  yellow box on a validation error, and an empty blue one — because the
+  theme's styling for it sat inside a layer, and a layered rule loses to the
+  plugin's unlayered stylesheet whatever its specificity. An output with no
+  message in it is hidden (BD-184).
+
+### Removed
+
+- The Testimonial tab on the case study field group, with its Quote, Author
+  and Author role fields. The quote section of a case study renders the
+  related testimonial post, not these; nothing read them (BD-183).
+- The Stack repeater on the case study field group. The stack pills come from
+  the `project-category-tech-stack` taxonomy via `bain_project_terms_pills()`,
+  not this field (BD-185).
+- The dead code behind both in `bd324_get_project_meta()`. Existing postmeta
+  is left in the database untouched.
+
 ---
 
 ## [3.2.0] - 2026-11-02
@@ -220,7 +397,8 @@ Font update.
 
 First commit. Custom theme built on Underscores with Grunt build pipeline. Sass compilation, image optimisation, JS concat.
 
-[Unreleased]: https://github.com/markbaindesign/markbaindesign-wp/compare/3.2.0...HEAD
+[Unreleased]: https://github.com/markbaindesign/markbaindesign-wp/compare/3.3.0...HEAD
+[3.3.0]: https://github.com/markbaindesign/markbaindesign-wp/compare/3.2.0...3.3.0
 [3.2.0]: https://github.com/markbaindesign/markbaindesign-wp/compare/3.1.0...3.2.0
 [3.1.0]: https://github.com/markbaindesign/markbaindesign-wp/compare/3.0.0...3.1.0
 [3.0.0]: https://github.com/markbaindesign/markbaindesign-wp/compare/2.6.4...3.0.0

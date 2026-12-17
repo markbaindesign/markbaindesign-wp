@@ -15,7 +15,9 @@ while ( have_posts() ) :
 
 	$num      = bain_project_number();
 	$related_client = get_field( 'related_client' );
-	$client   = ( ! empty( $related_client ) && is_array( $related_client ) ) ? ( $related_client[0]->post_title ?? '—' ) : '—';
+	$client_post = ( ! empty( $related_client ) && is_array( $related_client ) ) ? $related_client[0] : null;
+	$client      = $client_post ? get_the_title( $client_post ) : '';
+	$client_url  = $client_post ? get_permalink( $client_post ) : '';
 	$year     = bain_project_field( 'year',      null, get_the_date( 'Y' ) );
 	$duration = bain_project_field( 'duration',  null, '' );
 	$role     = bain_project_field( 'role',      null, '' );
@@ -63,7 +65,13 @@ while ( have_posts() ) :
 			<div class="bain-project__num" aria-hidden="true"><?php echo esc_html( $num ); ?></div>
 
 			<div class="bain-project__hero-body">
-				<?php bain_meta_bracket( esc_html( $year ) . ' / ' . esc_html( $client ) ); ?>
+				<?php
+				// array_filter so a project with no related client reads "[2024]"
+				// rather than "[2024 / —]". bain_meta_bracket escapes its own
+				// input, so escaping here is redundant (esc_html does not
+				// double-encode, so the old double escape was harmless).
+				bain_meta_bracket( implode( ' / ', array_filter( array( $year, $client ) ) ) );
+				?>
 				<h1 class="bain-project__title">
 					<?php the_title(); ?><span class="bain-project__title-dot" aria-hidden="true">.</span>
 				</h1>
@@ -73,7 +81,7 @@ while ( have_posts() ) :
 			</div>
 
 			<dl class="bain-project__meta">
-				<?php bain_project__meta_row( 'Client',   $client ); ?>
+				<?php if ( $client ) { bain_project__meta_row( 'Client', $client, false, $client_url ); } ?>
 				<?php bain_project__meta_row( 'Year',     $year ); ?>
 				<?php if ( $duration ) { bain_project__meta_row( 'Duration', $duration ); } ?>
 				<?php if ( $role )     { bain_project__meta_row( 'Role',     $role ); } ?>
@@ -120,7 +128,9 @@ while ( have_posts() ) :
 
 					<?php if ( ! empty( $a_gallery ) ) : ?>
 					<div class="bain-project__approach-grid">
-						<?php foreach ( array_slice( (array) $a_gallery, 0, 2 ) as $img ) :
+						<?php /* No slice: the field takes any number of images and the
+						        two-column grid wraps them onto further rows (BD-189). */ ?>
+						<?php foreach ( (array) $a_gallery as $img ) :
 							$id = is_array( $img ) ? ( $img['ID'] ?? 0 ) : (int) $img;
 							if ( $id ) {
 								echo wp_get_attachment_image( $id, 'large', false, array( 'class' => 'bain-project__approach-img' ) );
@@ -197,15 +207,26 @@ while ( have_posts() ) :
 		);
 	}
 	if ( ! empty( $gallery_items ) ) :
-		$big         = $gallery_items[0];
-		$right       = array( $gallery_items[1] ?? null, $gallery_items[2] ?? null );
-		$extra_count = max( 0, count( $gallery_items ) - 3 );
+		$big           = $gallery_items[0];
+		$right         = array( $gallery_items[1] ?? null, $gallery_items[2] ?? null );
+		$extra_count   = max( 0, count( $gallery_items ) - 3 );
+		$gallery_total = count( $gallery_items );
+		/* Each trigger holds nothing but an image with an empty alt, so without
+		   this a screen reader announces "button" and no more (BD-201). */
+		$gallery_label = function ( $index ) use ( $gallery_total ) {
+			return sprintf(
+				/* translators: 1: screen number, 2: total screens. */
+				__( 'Open screen %1$d of %2$d', 'bain-design-theme' ),
+				$index + 1,
+				$gallery_total
+			);
+		};
 	?>
 	<section class="bain-project__gallery" data-gallery="<?php echo esc_attr( wp_json_encode( $gallery_items ) ); ?>">
 		<div class="bain-wrap">
 			<?php bain_project__section_inline( '04', 'Selected screens' ); ?>
 			<div class="bain-project__gallery-grid">
-				<button type="button" class="bain-project__gallery-trigger bain-project__gallery-trigger--big" data-gallery-index="0">
+				<button type="button" class="bain-project__gallery-trigger bain-project__gallery-trigger--big" data-gallery-index="0" aria-label="<?php echo esc_attr( $gallery_label( 0 ) ); ?>">
 					<?php echo wp_get_attachment_image( $big['id'], 'full', false, array( 'class' => 'bain-project__gallery-big' ) ); ?>
 				</button>
 				<div class="bain-project__gallery-stack">
@@ -213,7 +234,7 @@ while ( have_posts() ) :
 						if ( ! $img ) { continue; }
 						$is_last = ( 1 === $i && $extra_count > 0 );
 					?>
-					<button type="button" class="bain-project__gallery-trigger" data-gallery-index="<?php echo esc_attr( $i + 1 ); ?>">
+					<button type="button" class="bain-project__gallery-trigger" data-gallery-index="<?php echo esc_attr( $i + 1 ); ?>" aria-label="<?php echo esc_attr( $gallery_label( $i + 1 ) ); ?>">
 						<?php echo wp_get_attachment_image( $img['id'], 'large', false, array( 'class' => 'bain-project__gallery-small' ) ); ?>
 						<?php if ( $is_last ) : ?>
 						<span class="bain-project__gallery-more" aria-hidden="true">+<?php echo esc_html( $extra_count ); ?></span>
@@ -305,15 +326,15 @@ while ( have_posts() ) :
 
 				<?php foreach ( $related as $r ) : ?>
 				<a class="bain-project__related-card" href="<?php echo esc_url( get_permalink( $r ) ); ?>">
-					<h4 class="bain-project__related-title"><?php echo esc_html( get_the_title( $r ) ); ?></h4>
-					<span class="bain-project__related-link">view project &rarr;</span>
+					<h3 class="bain-project__related-title"><?php echo esc_html( get_the_title( $r ) ); ?></h3>
+					<span class="bain-project__related-link">view case study &rarr;</span>
 				</a>
 				<?php endforeach; ?>
 
 				<?php if ( $archive ) : ?>
 				<a class="bain-project__related-card bain-project__related-card--all" href="<?php echo esc_url( $archive ); ?>">
 					<div>
-						<h4 class="bain-project__related-title">See all work</h4>
+						<h3 class="bain-project__related-title">See all work</h3>
 						<div class="bain-project__related-cta">cat case-studies.md &rarr;</div>
 					</div>
 				</a>
@@ -362,7 +383,18 @@ get_footer();
  * self-contained. Promote to bain-design-system.php if used elsewhere.
  * ---------------------------------------------------------------------- */
 
-function bain_project__meta_row( $label, $value, $is_link = false ) { ?>
+/**
+ * One row of the case study's meta list.
+ *
+ * @param string $label   Row label.
+ * @param string $value   Row value, or the URL itself when $is_link is true.
+ * @param bool   $is_link $value IS an external URL. Renders it as its own link
+ *                        text with the protocol stripped, a ↗ and a new tab.
+ * @param string $url     An internal destination for a text $value. Renders in
+ *                        the same tab with no ↗, since it stays on the site.
+ *                        Ignored when $is_link is true.
+ */
+function bain_project__meta_row( $label, $value, $is_link = false, $url = '' ) { ?>
 	<div class="bain-project__meta-row">
 		<dt class="bain-project__meta-label"><?php echo esc_html( $label ); ?></dt>
 		<dd class="bain-project__meta-value">
@@ -370,6 +402,8 @@ function bain_project__meta_row( $label, $value, $is_link = false ) { ?>
 				<a href="<?php echo esc_url( $value ); ?>" target="_blank" rel="noopener noreferrer">
 					<?php echo esc_html( preg_replace( '#^https?://#', '', (string) $value ) ); ?> &nearr;
 				</a>
+			<?php elseif ( $url ) : ?>
+				<a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $value ); ?></a>
 			<?php else : ?>
 				<?php echo esc_html( $value ); ?>
 			<?php endif; ?>
@@ -380,13 +414,13 @@ function bain_project__meta_row( $label, $value, $is_link = false ) { ?>
 function bain_project__section_rail( $num, $label ) { ?>
 	<header class="bain-project__rail">
 		<div class="bain-project__rail-num" aria-hidden="true"><?php echo esc_html( $num ); ?></div>
-		<h3 class="bain-project__rail-label"><?php echo esc_html( $label ); ?></h3>
+		<h2 class="bain-project__rail-label"><?php echo esc_html( $label ); ?></h2>
 	</header>
 <?php }
 
 function bain_project__section_inline( $num, $label ) { ?>
 	<header class="bain-project__inline-head">
 		<span class="bain-project__inline-num" aria-hidden="true"><?php echo esc_html( $num ); ?> /</span>
-		<h3 class="bain-project__inline-label"><?php echo esc_html( $label ); ?></h3>
+		<h2 class="bain-project__inline-label"><?php echo esc_html( $label ); ?></h2>
 	</header>
 <?php }
