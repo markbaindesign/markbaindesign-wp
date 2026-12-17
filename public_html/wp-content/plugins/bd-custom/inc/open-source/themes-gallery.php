@@ -100,7 +100,19 @@ add_filter( 'wpseo_breadcrumb_links', function ( $links ) {
 	return $links;
 } );
 
-/** Add the gallery to the open source sitemap; Yoast only lists the index. */
+/**
+ * Add the gallery to the open source sitemap once it has a theme to show;
+ * Yoast only lists the index.
+ */
 add_filter( 'wpseo_sitemap_bd324_open_source_content', function ( $content ) {
+	$themes = get_posts( [
+		'post_type'      => 'bd324_open_source',
+		'posts_per_page' => 1,
+		'fields'         => 'ids',
+		'tax_query'      => [ [ 'taxonomy' => 'open-source-type', 'field' => 'slug', 'terms' => 'theme' ] ],
+	] );
+	if ( ! $themes ) {
+		return $content;
+	}
 	return $content . sprintf( "<url>\n<loc>%s</loc>\n</url>\n", esc_url( bd324_get_themes_gallery_url() ) );
 } );

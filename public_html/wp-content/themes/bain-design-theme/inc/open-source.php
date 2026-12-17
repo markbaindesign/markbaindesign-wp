@@ -70,6 +70,9 @@ function bain_os_figures( $wporg, $context = 'panel' ) {
  */
 function bain_os_spec_panel( $wporg ) {
 	$state = is_array( $wporg ) ? ( $wporg['state'] ?? '' ) : '';
+	if ( ! in_array( $state, array( 'listed', 'in-review', 'unavailable' ), true ) ) {
+		return;
+	}
 	?>
 	<div class="os-spec">
 		<?php if ( 'listed' === $state ) : ?>

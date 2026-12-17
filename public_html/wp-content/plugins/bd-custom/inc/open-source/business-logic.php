@@ -196,11 +196,22 @@ function bd324_get_wporg_info( $kind, $slug ) {
 		return $cached;
 	}
 
+	// Once one lookup has failed, do not make the visitor wait for the rest.
+	// Those are not cached, so the next page view asks for them.
+	static $down = false;
+	if ( $down ) {
+		$last = get_option( $key . '_last' );
+		return is_array( $last ) ? $last : 'unavailable';
+	}
+
 	$fresh = bd324_fetch_wporg_info( $kind, $slug );
+	$down  = ! is_array( $fresh );
 
 	if ( is_array( $fresh ) ) {
-		set_transient( $key, $fresh, BD324_WPORG_TTL );
-		if ( ! empty( $fresh['listed'] ) ) {
+		$listed = ! empty( $fresh['listed'] );
+		// Ask again sooner about a theme that may be approved at any time.
+		set_transient( $key, $fresh, $listed ? BD324_WPORG_TTL : HOUR_IN_SECONDS );
+		if ( $listed ) {
 			update_option( $key . '_last', $fresh, false );
 		}
 		return $fresh;
@@ -253,7 +264,7 @@ function bd324_fetch_wporg_info( $kind, $slug ) {
 			],
 			$url
 		),
-		[ 'timeout' => 8 ]
+		[ 'timeout' => 3 ]
 	);
 
 	if ( is_wp_error( $response ) ) {
@@ -263,8 +274,9 @@ function bd324_fetch_wporg_info( $kind, $slug ) {
 	$code = (int) wp_remote_retrieve_response_code( $response );
 	$body = json_decode( wp_remote_retrieve_body( $response ), true );
 
-	// wordpress.org answers an unknown slug with 404 and an error message.
-	if ( 404 === $code || ( is_array( $body ) && isset( $body['error'] ) ) ) {
+	// wordpress.org answers an unknown slug with 404. Any other error is an
+	// outage, not an answer, whatever its body says.
+	if ( 404 === $code ) {
 		return [ 'listed' => false ];
 	}
 
@@ -285,8 +297,8 @@ function bd324_normalise_wporg_info( $kind, $body ) {
 		'listed'          => true,
 		'kind'            => $kind,
 		'slug'            => $slug,
-		'name'            => html_entity_decode( (string) ( $body['name'] ?? '' ), ENT_QUOTES ),
-		'version'         => (string) ( $body['version'] ?? '' ),
+		'name'            => wp_strip_all_tags( html_entity_decode( (string) ( $body['name'] ?? '' ), ENT_QUOTES ) ),
+		'version'         => wp_strip_all_tags( (string) ( $body['version'] ?? '' ) ),
 		'active_installs' => (int) ( $body['active_installs'] ?? 0 ),
 		'downloaded'      => (int) ( $body['downloaded'] ?? 0 ),
 		// wordpress.org rates out of 100; the site shows stars out of 5.
