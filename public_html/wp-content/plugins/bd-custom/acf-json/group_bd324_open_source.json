@@ -24,7 +24,7 @@
             "label": "Review ticket",
             "name": "review_ticket_url",
             "type": "url",
-            "instructions": "Themes only. The themes.trac review ticket. Shown only while the theme is not yet live on wordpress.org.",
+            "instructions": "Themes only. The themes.trac review ticket. Never linked on the site: while it is filled in and the theme is not yet live on wordpress.org, the page says \"in review\".",
             "required": 0,
             "wrapper": { "width": "50" }
         },
@@ -121,7 +121,7 @@
             "label": "Reviews",
             "name": "reviews",
             "type": "repeater",
-            "instructions": "Theme Review Team only. One row per theme reviewed. The number of rows is the count shown on the site. themes.trac blocks automated requests, so this is kept by hand.",
+            "instructions": "Theme Review Team only. One row per approved theme that is now live on wordpress.org. The number of rows is the count shown on the site.",
             "required": 0,
             "layout": "table",
             "button_label": "Add review",
@@ -138,7 +138,7 @@
                 },
                 {
                     "key": "field_bd324_os_review_ticket",
-                    "label": "Ticket URL",
+                    "label": "wordpress.org page",
                     "name": "ticket_url",
                     "type": "url",
                     "required": 0,
