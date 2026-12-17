@@ -15,6 +15,14 @@ not linked below.
 
 ### Added
 
+- Themes gallery at `/open-source/themes/`: every published theme entry, shown
+  large, with its download and live demo. `/open-source/` now shows the first
+  three themes and links to it (BD-215).
+
+- 301 redirects from `/ink-slip/`, `/contents-may-differ/`, `/hidden-income/`
+  and the old Open Source Contributions page to their `/open-source/` pages.
+  Each starts only once its new page is published (BD-215).
+
 - Clients archive template (`archive-bd324_clients.php`). `/clients/` had no
   template of its own and fell through to the legacy `archive.php`, which
   rendered it as unstyled default-blue links under a "Work / Archives" heading,

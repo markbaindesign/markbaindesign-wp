@@ -4198,6 +4198,19 @@ body .wpcf7 form .wpcf7-spam-blocked { border-color: var(--clay); }
     gap: var(--space-5);
   }
 
+  /* The themes gallery: two large screenshots across, one on a phone. */
+  .os-grid--gallery {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+    gap: var(--space-6);
+  }
+  .os-grid--gallery .os-card__title { font-size: var(--type-32); }
+  .os-group__all {
+    margin: var(--space-5) 0 0;
+    font-family: var(--font-mono);
+    font-size: var(--type-14);
+  }
+  .os-group__all a { color: var(--clay-deep); }
+
   /* Card: the title link is stretched over the whole card, so the card
      clicks through to the entry; the download link sits above it. */
   .os-card {

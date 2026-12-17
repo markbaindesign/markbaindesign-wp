@@ -221,11 +221,14 @@ function bain_os_cta() {
 }
 
 /**
- * One card on the index.
+ * One card on the index or the themes gallery.
  *
  * @param array $entry A bd324_get_open_source_data() result.
+ * @param array $args  heading: tag for the title, 'h2' or 'h3' (default).
+ *                     demo: also link a theme's live demo.
  */
-function bain_os_card( $entry ) {
+function bain_os_card( $entry, $args = array() ) {
+	$tag   = 'h2' === ( $args['heading'] ?? '' ) ? 'h2' : 'h3';
 	$base  = $entry['data_base'];
 	$wporg = $entry['data_wporg'] ?? null;
 	$type  = $base['type'];
@@ -242,6 +245,11 @@ function bain_os_card( $entry ) {
 		$image_html = sprintf( '<img class="os-card__img os-card__img--banner" src="%s" alt="" width="1544" height="500" loading="lazy">', esc_url( $wporg['banner'] ) );
 	}
 
+	$demo = '';
+	if ( ! empty( $args['demo'] ) ) {
+		$demo = get_field( 'demo_url', $base['ID'] ) ?: ( $wporg['preview_url'] ?? '' );
+	}
+
 	$reviews = $entry['data_reviews'] ?? array();
 	?>
 	<article class="os-card os-card--<?php echo esc_attr( $type ); ?>">
@@ -249,9 +257,9 @@ function bain_os_card( $entry ) {
 			<div class="os-card__media"><?php echo $image_html; // Built and escaped above. ?></div>
 		<?php endif; ?>
 		<div class="os-card__body">
-			<h3 class="os-card__title">
+			<<?php echo $tag; ?> class="os-card__title">
 				<a class="os-card__link" href="<?php echo esc_url( $base['permalink'] ); ?>"><?php echo esc_html( $base['title'] ); ?></a>
-			</h3>
+			</<?php echo $tag; ?>>
 			<?php if ( $base['excerpt'] ) : ?>
 				<p class="os-card__excerpt"><?php echo esc_html( $base['excerpt'] ); ?></p>
 			<?php endif; ?>
@@ -280,6 +288,11 @@ function bain_os_card( $entry ) {
 				<?php if ( 'listed' === $state ) : ?>
 					<a class="os-card__download" href="<?php echo esc_url( $wporg['url'] ); ?>" target="_blank" rel="noopener noreferrer">
 						<?php esc_html_e( 'Download', 'bain-design-theme' ); ?><span class="screen-reader-text"> <?php echo esc_html( $base['title'] ); ?> <?php esc_html_e( 'from wordpress.org', 'bain-design-theme' ); ?></span> <span aria-hidden="true">↗</span>
+					</a>
+				<?php endif; ?>
+				<?php if ( $demo ) : ?>
+					<a class="os-card__download" href="<?php echo esc_url( $demo ); ?>" target="_blank" rel="noopener noreferrer">
+						<?php esc_html_e( 'Live demo', 'bain-design-theme' ); ?><span class="screen-reader-text"> <?php echo esc_html( sprintf( /* translators: %s: theme name. */ __( 'of %s', 'bain-design-theme' ), $base['title'] ) ); ?></span> <span aria-hidden="true">↗</span>
 					</a>
 				<?php endif; ?>
 				<span class="os-card__more" aria-hidden="true"><?php esc_html_e( 'details', 'bain-design-theme' ); ?> →</span>

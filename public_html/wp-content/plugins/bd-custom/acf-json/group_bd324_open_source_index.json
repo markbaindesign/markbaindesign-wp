@@ -11,6 +11,16 @@
             "required": 0,
             "rows": 4,
             "new_lines": "wpautop"
+        },
+        {
+            "key": "field_bd324_os_themes_intro",
+            "label": "Themes gallery intro",
+            "name": "open_source_themes_intro",
+            "type": "textarea",
+            "instructions": "The paragraph under the heading on /open-source/themes/. Leave blank to use the built-in text.",
+            "required": 0,
+            "rows": 4,
+            "new_lines": "wpautop"
         }
     ],
     "location": [
@@ -30,5 +40,5 @@
     "hide_on_screen": "",
     "active": true,
     "description": "Bain Design: editable intro for the open source index (a post type archive has no editor).",
-    "modified": 1795737600
+    "modified": 1797500000
 }

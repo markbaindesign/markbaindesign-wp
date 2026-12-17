@@ -19,5 +19,7 @@ require_once BD092__PLUGIN_DIR . '/inc/testimonials/business-logic.php';
 require_once BD092__PLUGIN_DIR . '/inc/tools/business-logic.php';
 require_once BD092__PLUGIN_DIR . '/inc/open-source/business-logic.php';
 require_once BD092__PLUGIN_DIR . '/inc/open-source/schema.php';
+require_once BD092__PLUGIN_DIR . '/inc/open-source/themes-gallery.php';
+require_once BD092__PLUGIN_DIR . '/inc/open-source/redirects.php';
 require_once BD092__PLUGIN_DIR . '/inc/tools/redirect.php';
 require_once BD092__PLUGIN_DIR . '/inc/admin/index.php';

@@ -42,6 +42,9 @@ $sections = array(
 	'contribution' => array( 'id' => 'contributions', 'label' => __( 'Contributions', 'bain-design-theme' ) ),
 );
 $num = 0;
+
+// The index shows the first few themes; the gallery shows them all.
+$theme_limit = 3;
 ?>
 
 <div class="archive-header">
@@ -78,10 +81,15 @@ $num = 0;
 	<div class="bain-wrap">
 		<?php bain_os_section_head( sprintf( '%02d', ++$num ), $section['label'], $heading_id ); ?>
 		<div class="os-grid os-grid--<?php echo esc_attr( $type ); ?>">
-			<?php foreach ( $groups[ $type ] as $entry ) {
+			<?php
+			$entries = 'theme' === $type ? array_slice( $groups[ $type ], 0, $theme_limit ) : $groups[ $type ];
+			foreach ( $entries as $entry ) {
 				bain_os_card( $entry );
 			} ?>
 		</div>
+		<?php if ( 'theme' === $type ) : ?>
+			<p class="os-group__all"><a href="<?php echo esc_url( bd324_get_themes_gallery_url() ); ?>"><?php esc_html_e( 'see all themes', 'bain-design-theme' ); ?> <span aria-hidden="true">→</span></a></p>
+		<?php endif; ?>
 	</div>
 </section>
 <?php endforeach; ?>
