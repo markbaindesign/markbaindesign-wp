@@ -49,6 +49,10 @@ not linked below.
 
 ### Changed
 
+- Client profiles with no case study, testimonial or description are marked
+  noindex and left out of the sitemap. They stay linked from `/clients/`, and
+  become indexable as soon as they have something to read (BD-194).
+
 - Client profiles head the list of finished work "Case studies" rather than
   "Work together", and each card links with "view case study" (BD-197).
 

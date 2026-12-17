@@ -36,8 +36,9 @@ while ( have_posts() ) :
 
 	// Most client records hold a name and an industry term and nothing else, so
 	// the body sections have to be able to be absent without leaving the page as
-	// a hero stacked straight on top of its own pager.
-	$has_sections = ! empty( $projects ) || ! empty( $testimonials ) || (bool) $content;
+	// a hero stacked straight on top of its own pager. The same test keeps the
+	// empty ones out of search engines (bd-custom/inc/clients/indexing.php).
+	$has_sections = bd324_client_has_write_up( $client_id );
 
 	// The meta list carries Website and Location only. Industry is already the
 	// hero's eyebrow, and printing it twice was the page's most visible repeat.
