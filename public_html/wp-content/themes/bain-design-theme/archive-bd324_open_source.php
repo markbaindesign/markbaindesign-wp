@@ -33,7 +33,7 @@ if ( ! empty( $totals['downloads'] ) ) {
 // total is too small to help. $totals['active_installs'] is still computed,
 // so it can come back as one more entry here.
 if ( ! empty( $totals['reviews'] ) ) {
-	$figures[] = array( number_format_i18n( $totals['reviews'] ), _n( 'theme reviewed', 'themes reviewed', $totals['reviews'], 'bain-design-theme' ) );
+	$figures[] = array( number_format_i18n( $totals['reviews'] ), _n( 'reviewed theme published', 'reviewed themes published', $totals['reviews'], 'bain-design-theme' ) );
 }
 
 $sections = array(

@@ -92,9 +92,6 @@ function bain_os_spec_panel( $wporg ) {
 				<?php bain_meta_bracket( __( 'in review', 'bain-design-theme' ) ); ?>
 				<?php esc_html_e( 'This theme is in the wordpress.org review queue. The download goes live once it passes.', 'bain-design-theme' ); ?>
 			</p>
-			<a class="os-spec__ticket" href="<?php echo esc_url( $wporg['ticket_url'] ); ?>" target="_blank" rel="noopener noreferrer">
-				<?php esc_html_e( 'Follow the review ticket', 'bain-design-theme' ); ?> <span aria-hidden="true">↗</span>
-			</a>
 		<?php elseif ( 'unavailable' === $state ) : ?>
 			<p class="os-spec__status">
 				<?php esc_html_e( "wordpress.org isn't answering right now, so the live figures are missing. They should be back shortly.", 'bain-design-theme' ); ?>
@@ -279,8 +276,8 @@ function bain_os_card( $entry, $args = array() ) {
 				<p class="os-card__status">
 					<?php
 					bain_meta_bracket( sprintf(
-						/* translators: %s: number of themes reviewed. */
-						_n( '%s theme reviewed', '%s themes reviewed', count( $reviews ), 'bain-design-theme' ),
+						/* translators: %s: number of reviewed themes now on wordpress.org. */
+						_n( '%s published theme', '%s published themes', count( $reviews ), 'bain-design-theme' ),
 						number_format_i18n( count( $reviews ) )
 					) );
 					?>
