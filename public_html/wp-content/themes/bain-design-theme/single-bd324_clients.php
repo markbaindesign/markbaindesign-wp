@@ -119,7 +119,7 @@ while ( have_posts() ) :
 	<!-- ============================================================ PROJECTS -->
 	<section class="bain-client__projects">
 		<div class="bain-wrap">
-			<?php bain_client__section_inline( '01', 'Work together' ); ?>
+			<?php bain_client__section_inline( '01', 'Case studies' ); ?>
 			<div class="bain-client__projects-grid">
 				<?php foreach ( $projects as $p ) :
 					$p_terms = wp_get_post_terms( $p['ID'], 'project-category-service', array( 'fields' => 'names' ) );
@@ -140,7 +140,7 @@ while ( have_posts() ) :
 						<p class="bain-client__project-excerpt"><?php echo esc_html( $p['excerpt'] ); ?></p>
 						<?php endif; ?>
 						<span class="bain-client__project-link">
-							view project &rarr;
+							view case study &rarr;
 						</span>
 					</div>
 				</a>

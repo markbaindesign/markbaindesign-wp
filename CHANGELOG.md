@@ -49,6 +49,9 @@ not linked below.
 
 ### Changed
 
+- Client profiles head the list of finished work "Case studies" rather than
+  "Work together", and each card links with "view case study" (BD-197).
+
 - `at <org>` in a testimonial's hero points at the client profile instead of
   the related case study. The case study is still reached from the Project
   row, the button under the quote, and the "project this is about" card
