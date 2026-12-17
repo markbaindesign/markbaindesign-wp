@@ -55,8 +55,8 @@ $next_num = function () use ( &$num ) { return sprintf( '%02d', ++$num ); };
 			bain_os_section_head(
 				$next_num(),
 				sprintf(
-					/* translators: %s: number of themes reviewed. */
-					_n( '%s theme reviewed', '%s themes reviewed', count( $reviews ), 'bain-design-theme' ),
+					/* translators: %s: number of reviewed themes now on wordpress.org. */
+					_n( '%s published theme', '%s published themes', count( $reviews ), 'bain-design-theme' ),
 					number_format_i18n( count( $reviews ) )
 				)
 			);

@@ -13,6 +13,22 @@ not linked below.
 
 ## [Unreleased]
 
+## [3.3.1] - 2026-12-17
+
+### Changed
+
+- The Theme Review Team entry lists only approved themes that are published, and
+  links each one's wordpress.org page. Its count reads "published themes"
+  rather than "themes reviewed", on the entry, its card and the figures strip.
+
+- The header collapses to the `[menu]` toggle at 1120px rather than 1000px, to
+  fit a seventh menu item, "Open source". The clients index follows it.
+
+### Removed
+
+- The link to the Trac review ticket on a theme that is still in review. Most
+  visitors cannot open it. The "in review" note stays.
+
 ## [3.3.0] - 2026-12-17
 
 ### Added
@@ -397,7 +413,8 @@ Font update.
 
 First commit. Custom theme built on Underscores with Grunt build pipeline. Sass compilation, image optimisation, JS concat.
 
-[Unreleased]: https://github.com/markbaindesign/markbaindesign-wp/compare/3.3.0...HEAD
+[Unreleased]: https://github.com/markbaindesign/markbaindesign-wp/compare/3.3.1...HEAD
+[3.3.1]: https://github.com/markbaindesign/markbaindesign-wp/compare/3.3.0...3.3.1
 [3.3.0]: https://github.com/markbaindesign/markbaindesign-wp/compare/3.2.0...3.3.0
 [3.2.0]: https://github.com/markbaindesign/markbaindesign-wp/compare/3.1.0...3.2.0
 [3.1.0]: https://github.com/markbaindesign/markbaindesign-wp/compare/3.0.0...3.1.0
