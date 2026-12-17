@@ -327,7 +327,7 @@ while ( have_posts() ) :
 				<?php foreach ( $related as $r ) : ?>
 				<a class="bain-project__related-card" href="<?php echo esc_url( get_permalink( $r ) ); ?>">
 					<h3 class="bain-project__related-title"><?php echo esc_html( get_the_title( $r ) ); ?></h3>
-					<span class="bain-project__related-link">view project &rarr;</span>
+					<span class="bain-project__related-link">view case study &rarr;</span>
 				</a>
 				<?php endforeach; ?>
 

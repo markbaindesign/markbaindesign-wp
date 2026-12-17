@@ -4209,7 +4209,6 @@ body .wpcf7 form .wpcf7-spam-blocked { border-color: var(--clay); }
     font-family: var(--font-mono);
     font-size: var(--type-14);
   }
-  .os-group__all a { color: var(--clay-deep); }
 
   /* Card: the title link is stretched over the whole card, so the card
      clicks through to the entry; the download link sits above it. */
